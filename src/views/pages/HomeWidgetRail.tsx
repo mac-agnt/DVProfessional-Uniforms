@@ -5,16 +5,16 @@ import { KPI_DEFS } from "../../logic/data";
 import BriefWidget from "./brief/BriefWidget";
 import { Ico } from "./work/Ico";
 import HomeBots from "./HomeBots";
+import HomeOps from "./dv/HomeOps";
 
 /* Home's right rail: the flip clock, then the widgets the owner chose (Morning brief,
-   Agents, My work, Today's numbers, Site visits, Activity) as cards. Edit adds
+   Operations today, Agents, My work, Today's numbers, Activity) as cards. Edit adds
    and removes them; every list and handler comes from v. */
 
 type Props = { v: any };
 
 type Task = { id: string; title: string; due: string; late?: boolean; checkOpacity: string; toggle: () => void };
 type MiniKpi = { label: string; value: string; delta: string; deltaColor: string };
-type Visit = { title: string; when: string; dot: string };
 type Event = { who: string; what: string; event: string; when: string; dot: string };
 type KpiDef = { label: string; hint: string };
 
@@ -206,38 +206,6 @@ function KpiWidget({ v, i, edit, leaving, remove }: W) {
   );
 }
 
-function VisitsWidget({ v, i, edit, leaving, remove }: W) {
-  const visits: Visit[] = v.visitWidget || [];
-  const flagged = visits.filter((x) => x.dot === "var(--warn)").length;
-  return (
-    <Card
-      className={cls("hm-w", edit && "is-edit", leaving && "is-leaving")}
-      style={{ "--i": i } as CSSProperties}
-      title="Site visits this week"
-      meta={visits.length + " booked" + (flagged ? " · " + flagged + " needs an installer" : "")}
-      actions={edit ? <Remove what="Site visits" on={remove} /> : undefined}
-    >
-      {visits.map((x) => {
-        const [day, ...time] = x.when.split(" ");
-        const [what, ...where] = x.title.split(" · ");
-        return (
-          <div key={x.title} className="hm-visit">
-            <span className="hm-when">
-              <small>{day}</small>
-              <b>{time.join(" ")}</b>
-            </span>
-            <span className="hm-visit-what">
-              <b>{what}</b>
-              {where.length > 0 && <small>{where.join(" · ")}</small>}
-            </span>
-            <i className="hm-visit-dot" style={{ "--c": x.dot } as CSSProperties} aria-label={x.dot === "var(--warn)" ? "Needs an installer" : "Booked"} />
-          </div>
-        );
-      })}
-    </Card>
-  );
-}
-
 function ActivityWidget({ v, i, edit, leaving, remove }: W) {
   const events: Event[] = v.activity || [];
   return (
@@ -282,11 +250,11 @@ export default function HomeWidgetRail({ v }: Props) {
     const p = w("brief", v.removeBrief);
     parts.push(<BriefWidget key="brief" v={v} index={p.i} leaving={p.leaving} onRemove={p.remove} />);
   }
+  if (show.visits) parts.push(<HomeOps key="visits" {...w("visits", v.removeVisits)} />);
   // The inbox slot is the agents widget now: what needs you arrives on the face of the agent that raised it.
   if (show.inbox) parts.push(<HomeBots key="inbox" {...w("inbox", v.removeInbox)} />);
   if (show.work) parts.push(<WorkWidget key="work" {...w("work", v.removeWork)} />);
   if (show.kpi) parts.push(<KpiWidget key="kpi" {...w("kpi", v.removeKpi)} />);
-  if (show.visits) parts.push(<VisitsWidget key="visits" {...w("visits", v.removeVisits)} />);
   if (show.activity) parts.push(<ActivityWidget key="activity" {...w("activity", v.removeActivity)} />);
 
   return (

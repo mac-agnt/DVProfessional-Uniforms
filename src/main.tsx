@@ -7,5 +7,6 @@ import App from "./App";
 import "./styles/base.css";
 import "./styles/pulse.css";
 import "./styles/interactions.css";
+import "./styles/dv-theme.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

@@ -1,0 +1,42 @@
+/* DVProfessional re-skin of Pulse's two house themes. Loaded after pulse.css.
+   Light ("Ivory"): ivory paper, charcoal ink, DV navy as the one accent, gold kept for the mark.
+   Dark ("Navy", the harbour slot): deep navy surfaces with DV gold as the accent.
+   Brand: navy #1a2756, gold #c5a37d, charcoal #3b3d42; ivory #f7f5f1, borders #e5e0d9. */
+
+[data-theme="light"]{
+  --dv-navy:#1a2756;--dv-gold:#c5a37d;--dv-charcoal:#3b3d42;
+  --panel:#fbfaf7;--seg-track:#efebe4;--rail-active:#ffffff;--rail-active-ink:#1a2756;
+  --bg:#f3f0ea;--rail:rgba(255,255,255,.55);--surface:#ffffff;--surface-2:#f7f5f1;--surface-strong:#ffffff;--surface-faint:#faf8f4;
+  --overlay:rgba(255,255,255,.97);--tooltip:#1a2756;--tooltip-ink:#f7f5f1;
+  --border:rgba(38,34,28,.09);--border-strong:rgba(38,34,28,.18);--card-shadow:0 1px 2px rgba(38,34,28,.04);
+  --ink:#1f2128;--body:#3b3d42;--dim:#6b6760;--faint:#9d978d;--mid:#837d74;
+  --accent:#1a2756;--on-accent:#f7f5f1;--on-accent-2:rgba(247,245,241,.8);--on-accent-strong:rgba(247,245,241,.92);--on-accent-soft:rgba(247,245,241,.3);
+  --accent-hover:#24346f;--accent-soft:rgba(26,39,86,.08);--accent-faint:rgba(26,39,86,.04);--accent-line:rgba(26,39,86,.28);
+  --ok:#2f6b4f;--ok-soft:rgba(47,107,79,.1);--warn:#9a6420;--warn-soft:rgba(154,100,32,.11);--bad:#b0302a;--bad-soft:rgba(176,48,42,.09);
+  --neutral:rgba(38,34,28,.22);--track:rgba(38,34,28,.07);--scrim:rgba(20,24,40,.26);
+  --pill-bg:#ffffff;--pill-ink:#1f2128;
+  --glow-a:rgba(26,39,86,.05);--glow-b:rgba(197,163,125,.06);--grid:rgba(38,34,28,.035);
+  --bloom-a:rgba(26,39,86,.2);--bloom-b:rgba(197,163,125,.26);--bloom-c:rgba(59,61,66,.14);
+  --glass-tint:rgba(197,163,125,.16);
+  --hero-grad:linear-gradient(180deg,#f7f5f1 0%,#ece6db 34%,#dfe2ec 66%,#f3f0ea 100%);
+  --flap:linear-gradient(178deg,#ffffff 0%,#f4f1eb 49%,#ebe6dd 51%,#f8f6f2 100%)}
+[data-theme="light"] button[style*="background:var(--ink)"],[data-theme="light"] [style*="background-color:var(--ink)"]{background:#1a2756 !important;color:#f7f5f1 !important}
+
+[data-theme="harbour"]{
+  --dv-navy:#1a2756;--dv-gold:#c5a37d;
+  --panel:#0e1324;--kpi-band:#0f1426;--kpi-card:#161c33;--kpi-up:#c5a37d;--rail-active:#1a2140;--rail-active-ink:#d8bd98;
+  --bg:#0a0e1c;--rail:#0c1122;--surface:#121830;--surface-2:#182039;--surface-strong:#141a32;--surface-faint:#0f1428;
+  --overlay:rgba(18,24,48,.97);--tooltip:#1c2444;--tooltip-ink:#f4efe7;
+  --border:rgba(232,222,205,.08);--border-strong:rgba(232,222,205,.16);
+  --ink:#f4efe7;--body:#d3cdc2;--dim:#a39d92;--faint:#716c64;--mid:#8a847a;
+  --accent:#c5a37d;--on-accent:#141a30;--on-accent-2:rgba(20,26,48,.7);--on-accent-strong:rgba(20,26,48,.88);--on-accent-soft:rgba(20,26,48,.22);
+  --accent-hover:#d4b691;--accent-soft:rgba(197,163,125,.15);--accent-faint:rgba(197,163,125,.06);--accent-line:rgba(197,163,125,.34);
+  --accent-fill:linear-gradient(90deg,#c09c74 0%,#d8bf9d 100%);--accent-glow:0 0 22px rgba(197,163,125,.22);
+  --ok:#7fc8a0;--ok-soft:rgba(127,200,160,.13);
+  --track:#212a47;--pill-bg:#1c2444;--pill-ink:#f4efe7;
+  --glass-surface:#141a32;--glass-surface-2:#1a2140;--glass-tint:rgba(197,163,125,.08);
+  --glow-a:rgba(197,163,125,.06);--glow-b:rgba(80,100,180,.05);
+  --bloom-a:rgba(197,163,125,.3);--bloom-b:rgba(70,90,170,.3);--bloom-c:rgba(140,110,80,.2);
+  --hero-field:#121830;--records-card:#121830;--chip:#121830;
+  --hero-grad:linear-gradient(180deg,#080b16 0%,#111a3a 24%,#1a2756 48%,#2a3a74 64%,#141d40 84%,#0a0e1c 100%);
+  --flap:linear-gradient(178deg,#171d36 0%,#131930 49%,#0e1326 51%,#151b33 100%);--flap-notch:#0a0e1c}

@@ -7,7 +7,7 @@ import { sum, type AreaProps } from "./types";
 
 const CH_COLORS = ["var(--c)", "#9fd6f0", "#c8b4f0", "#7fd8a4", "#e2a08c"];
 // How well each channel tends to convert, relative to the rest. Referrals close best.
-const QUALITY: Record<string, number> = { referral: 1.35, direct: 1.12, search: 0.84, "trade shows": 0.7 };
+const QUALITY: Record<string, number> = { referral: 1.35, "existing clients": 1.25, website: 0.84, "trade events": 0.7 };
 
 /* Share n out across weights so the parts are whole numbers that add up exactly. */
 function apportion(n: number, weights: number[], caps: number[]) {
@@ -26,7 +26,7 @@ function apportion(n: number, weights: number[], caps: number[]) {
   return out;
 }
 
-/* Marketing: follow each channel through the funnel, see where the money works,
+/* Enquiries: follow each channel through the funnel, see where the money works,
    and the enquiries trend. Hovering a channel anywhere lights it up everywhere. */
 export default function Marketing({ a, color, series }: AreaProps) {
   const fmt = M.fmtFor(a.chartUnit);
@@ -50,7 +50,8 @@ export default function Marketing({ a, color, series }: AreaProps) {
     return row ? M.parseNum(row[3]) : 0;
   };
   const points: Point[] = flows.map((f) => {
-    const won = f.counts[2] ?? 0;
+    // Won is the last stage of the funnel, however many stages it has.
+    const won = f.counts[f.counts.length - 1] ?? 0;
     const win = f.counts[0] ? (100 * won) / f.counts[0] : 0;
     const c = cost(f.key);
     return {
@@ -70,7 +71,7 @@ export default function Marketing({ a, color, series }: AreaProps) {
     <>
       <div className="ma-row ma-row-a">
         <Card
-          title="From channel to repeat order"
+          title="From enquiry to won"
           meta="Hover a channel to follow it through every stage"
           style={{ "--i": 0 } as CSSProperties}
           actions={<Chip tone="accent">{endToEnd}% end to end</Chip>}
@@ -97,7 +98,7 @@ export default function Marketing({ a, color, series }: AreaProps) {
           <Quadrant points={points} xFmt={(n) => "€" + n.toFixed(2)} yFmt={(n) => n.toFixed(0) + "%"} xLabel="Cost per enquiry" yLabel="Win rate" active={active} onActive={setActive} />
           {best && (
             <p className="ma-note">
-              <b>{best.label}</b> wins {best.y.toFixed(0)}% of what it brings in. Worth asking happy customers for more of them.
+              <b>{best.label}</b> wins {best.y.toFixed(0)}% of what it brings in. Worth asking happy clients for more of them.
             </p>
           )}
         </Card>

@@ -5,12 +5,12 @@ import * as M from "../model";
 import { MiniLine, UptimeBars, type Day } from "../viz";
 import { sum, type AreaProps } from "./types";
 
-const MODULE_OF: Record<string, string> = { "visit escalation": "site-visits" };
+const MODULE_OF: Record<string, string> = { "sample rounds": "Ave Tailoring Atelier", "tech packs": "pattern room", "pattern grading": "pattern room", "fabric approvals": "Deborah Veale" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/* Development: a status page for the automations Pulse runs, the modules on a
-   release line, and the runs trend. Every automation runs clean in the demo.
-   Name one in BROKEN to see the stopped state and its Reconnect button. */
+/* Design studio: a status page for each studio workstream, the collections on the
+   design line, and the items trend. Every workstream runs on time in the demo.
+   Name one in BROKEN to see the held state and its Clear button. */
 const BROKEN: string[] = [];
 export default function Development({ a, color, series }: AreaProps) {
   const fmt = M.fmtFor(a.chartUnit);
@@ -29,23 +29,23 @@ export default function Development({ a, color, series }: AreaProps) {
           const s: Day["s"] = broken && (i === 59 || i === 31 || i === 12) ? "bad" : "ok";
           const per = Math.max(1, Math.round((runs / 30) * (0.6 + r() * 0.8)));
           const label = d.getDate() + " " + MONTHS[d.getMonth()];
-          return { s, label, note: s === "ok" ? `${per} runs, all clean` : `${per} runs, stopped until reconnected` };
+          return { s, label, note: s === "ok" ? `${per} items, all on time` : `${per} items, held until cleared` };
         });
         const bad = days.filter((d) => d.s === "bad").length;
         const warn = days.filter((d) => d.s === "warn").length;
         const success = 100 - (bad * 1.4 + warn * 0.3) / 1.2;
         return {
           name,
-          module: MODULE_OF[name] || "core",
+          module: MODULE_OF[name] || "Dublin studio",
           runs,
           days,
           broken,
           success,
-          avg: (0.6 + r() * 6).toFixed(1) + "s",
+          avg: (0.6 + r() * 6).toFixed(1) + "d",
           spark: Array.from({ length: 14 }, () => 0.4 + r() * 0.6),
           recent: Array.from({ length: 5 }, (_, i) => ({
             when: i === 0 ? "Today " + String(8 - i).padStart(2, "0") + ":0" + i : `${i + 1}d ago`,
-            took: (0.5 + r() * 7).toFixed(1) + "s",
+            took: (0.5 + r() * 7).toFixed(1) + "d",
             ok: !(broken && i === 0),
           })),
         };
@@ -68,8 +68,8 @@ export default function Development({ a, color, series }: AreaProps) {
   return (
     <>
       <Card
-        title="Automations"
-        meta="Every run is logged with its input and output"
+        title="Studio work"
+        meta="Every item is logged against its collection and version"
         pad={false}
         className="ma-status"
         style={{ "--i": 0 } as CSSProperties}
@@ -80,17 +80,17 @@ export default function Development({ a, color, series }: AreaProps) {
             </Chip>
           ) : (
             <Chip tone="ok" dot>
-              All running
+              All on track
             </Chip>
           )
         }
       >
         <div className="ma-st-row is-head">
-          <span>Automation</span>
+          <span>Workstream</span>
           <span>Last 60 days</span>
-          <span>Success</span>
-          <span>Runs, 30 days</span>
-          <span>Avg time</span>
+          <span>On time</span>
+          <span>Items, 30 days</span>
+          <span>Avg turnaround</span>
           <span />
         </div>
         {autos.map((x, i) => {
@@ -106,7 +106,7 @@ export default function Development({ a, color, series }: AreaProps) {
                     <small>{x.module}</small>
                   </span>
                 </span>
-                <UptimeBars days={fixed[x.name] ? x.days.map((d, k) => (k === 59 ? { ...d, s: "ok", note: "Reconnected, back to clean runs" } : d)) : x.days} />
+                <UptimeBars days={fixed[x.name] ? x.days.map((d, k) => (k === 59 ? { ...d, s: "ok", note: "Cleared, back on time" } : d)) : x.days} />
                 <span className={x.success < 98.5 ? "ma-num is-warn" : "ma-num"}>{x.success.toFixed(1)}%</span>
                 <span className="ma-num">
                   {x.runs}
@@ -123,7 +123,7 @@ export default function Development({ a, color, series }: AreaProps) {
                         setFixed((f) => ({ ...f, [x.name]: true }));
                       }}
                     >
-                      Reconnect
+                      Clear
                     </Btn>
                   ) : (
                     <svg className="ma-st-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -137,7 +137,7 @@ export default function Development({ a, color, series }: AreaProps) {
                   {x.recent.map((r) => (
                     <div key={r.when}>
                       <Chip tone={r.ok || fixed[x.name] ? "ok" : "bad"} dot>
-                        {r.ok || fixed[x.name] ? "Succeeded" : "Failed · invalid_grant"}
+                        {r.ok || fixed[x.name] ? "On time" : "Held · waiting on trims"}
                       </Chip>
                       <span>{r.when}</span>
                       <span className="ma-num">{r.took}</span>
@@ -151,26 +151,26 @@ export default function Development({ a, color, series }: AreaProps) {
       </Card>
 
       <div className="ma-row ma-row-a">
-        <Card title="Modules on the release line" meta="What is installed, and what it added to the build" style={{ "--i": 1 } as CSSProperties}>
+        <Card title="Collections on the design line" meta="Where each collection is, and what it covers" style={{ "--i": 1 } as CSSProperties}>
           <div className="ma-rel">
             {modules.map((m, i) => {
-                const avail = /available/i.test(m.state) && installing !== "done";
+                const avail = /ready/i.test(m.state) && installing !== "done";
                 return (
                   <div key={m.name} className={avail ? "ma-rel-m is-next" : "ma-rel-m"} style={{ "--i": i } as CSSProperties}>
-                    <span className="ma-rel-when">{avail ? "Next" : /available/i.test(m.state) ? "Today" : series.labels[m.month] || ""}</span>
+                    <span className="ma-rel-when">{avail ? "Next" : /ready/i.test(m.state) ? "Today" : series.labels[m.month] || ""}</span>
                     <span className="ma-rel-line">
                       <i className="ma-rel-dot" />
                     </span>
                     <div className="ma-rel-card">
                       <b>{m.name}</b>
-                      <small>{avail ? m.adds : (m.version === "—" ? "1.0.0" : m.version) + " · " + m.adds}</small>
+                      <small>{avail ? m.adds : (m.version || "v1") + " · " + m.adds}</small>
                       {avail ? (
                         <Btn size="sm" variant="secondary" onClick={install} disabled={installing === "busy"}>
-                          {installing === "busy" ? "Installing…" : "Install"}
+                          {installing === "busy" ? "Signing off…" : "Sign off"}
                         </Btn>
                       ) : (
-                        <Chip tone={/always/.test(m.state) ? "accent" : "ok"} dot>
-                          {/available/i.test(m.state) ? "installed just now" : m.state}
+                        <Chip tone={/sampling/.test(m.state) ? "accent" : "ok"} dot>
+                          {/ready/i.test(m.state) ? "signed off just now" : m.state}
                         </Chip>
                       )}
                     </div>
@@ -179,13 +179,13 @@ export default function Development({ a, color, series }: AreaProps) {
               })}
           </div>
         </Card>
-        <Card title={a.splitTitle} meta="Share of runs" style={{ "--i": 2 } as CSSProperties}>
-          <RingSplit rows={rings} center={fmt(tot)} centerSub="RUNS" />
+        <Card title={a.splitTitle} meta="Share of items" style={{ "--i": 2 } as CSSProperties}>
+          <RingSplit rows={rings} center={fmt(tot)} centerSub="ITEMS" />
         </Card>
       </div>
 
       <div className="ma-sec">
-        <h3>Automation runs by month</h3>
+        <h3>Studio items by month</h3>
         <span>Against the same months last year</span>
       </div>
       <Card style={{ "--i": 3 } as CSSProperties}>

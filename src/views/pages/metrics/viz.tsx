@@ -433,7 +433,7 @@ export function Gantt({ lanes, jobs, days, from, to, nowDay, nowHour, onAssign, 
   );
 }
 
-/* ── depot map: the yards, this week's sites and the vans on the road, on a real map ─ */
+/* ── depot map: the bases, this week's drops and fittings and the vans on the road, on a real map ─ */
 
 export type Depot = { key: string; name: string; at: LatLng; jobs: number; color: string };
 export type Site = { name: string; at: LatLng; depot: string; van?: boolean };
@@ -442,7 +442,7 @@ export function DepotMap({ depots, sites, active, onActive }: { depots: Depot[];
   return (
     <div className="ma-map">
       <LiveMap
-        label="Yards and this week's sites"
+        label="Bases and this week's deliveries and fittings"
         height={256}
         places={depots.map((d) => ({ key: d.key, name: d.name, at: d.at, color: d.color, count: d.jobs }))}
         sites={sites.map((s) => ({ name: s.name, at: s.at, place: s.depot, van: s.van }))}

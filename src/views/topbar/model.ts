@@ -128,7 +128,7 @@ const toMeeting = (e: Ev): Meeting => {
   return { id: e.id, title: e.title, start: base + e.start * MIN, end: base + e.end * MIN, who: e.who || [], place: e.place, meet: e.meet };
 };
 /** The owner's own meetings still to come or under way. */
-export const myMeetings = (evs: Ev[], now: number) => evs.filter((e) => (e.who || []).includes("me")).map(toMeeting).filter((m) => m.end > now);
+export const myMeetings = (evs: Ev[], now: number) => evs.filter((e) => (e.who || []).includes("charlie")).map(toMeeting).filter((m) => m.end > now);
 
 /* ── status: Available, Focus, Away ────────────────────────────────────── */
 
@@ -159,7 +159,7 @@ export function team(evs: Ev[], now: number): Mate[] {
       where: t.where,
       seen: t.seen,
       presence: t.seen <= 15 ? "online" : t.seen <= 90 ? "away" : "off",
-      next: n ? { ...n, now: n.start <= now, withMe: n.who.includes("me") } : undefined,
+      next: n ? { ...n, now: n.start <= now, withMe: n.who.includes("charlie") } : undefined,
     };
   });
 }

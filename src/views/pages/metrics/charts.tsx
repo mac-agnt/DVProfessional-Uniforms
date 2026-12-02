@@ -101,7 +101,7 @@ export function TrendChart({ labels, tips, cur, prev, color, fmt, curLabel, prev
   target?: number;
   targetLabel?: string;
   height?: number;
-  /** False when a rise is bad news (callbacks, overdue debt). */
+  /** False when a rise is bad news (alterations, overdue debt). */
   moreGood?: boolean;
 }) {
   const [ref, w] = useWidth<HTMLDivElement>();
@@ -352,7 +352,7 @@ export function StackedCols({ cols, legend, color }: { cols: [string, number[]][
           const total = c[1].reduce((t, x) => t + x, 0);
           return (
             <div key={c[0]} className="mx-stack-col" onPointerEnter={() => setHov(i)}>
-              {hov === i && <span className="mx-tbar-tip">{total} jobs</span>}
+              {hov === i && <span className="mx-tbar-tip">{total} garments</span>}
               <div className="mx-stack-bar" style={{ height: `${(100 * total) / max}%`, animationDelay: i * 40 + "ms" }}>
                 {c[1].map((v, k) => (
                   <i key={k} style={{ flex: v, background: shades[k] || "var(--track)" }} title={`${legend[k]}: ${v}`} />

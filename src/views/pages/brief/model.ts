@@ -136,7 +136,7 @@ export function upcoming(limit = 4, now: Date = new Date()): Upcoming[] {
   const mins = now.getHours() * 60 + now.getMinutes();
   const ws = Cal.weekStart(today);
   return Cal.fillWeek(ws).events.concat(Cal.fillWeek(Cal.addDays(ws, 7)).events)
-    .filter((e) => e.kind !== "routine" && (e.who || []).includes("me"))
+    .filter((e) => e.kind !== "routine" && (e.who || []).includes("charlie"))
     .map((e) => ({ e, diff: Cal.daysBetween(today, Cal.parse(e.date)) }))
     .filter(({ e, diff }) => diff > 0 || (diff === 0 && e.end > mins))
     .sort((a, b) => a.diff - b.diff || a.e.start - b.e.start)
@@ -146,7 +146,7 @@ export function upcoming(limit = 4, now: Date = new Date()): Upcoming[] {
       return {
         id: e.id, kind: e.kind, title: e.title,
         note: e.place || (e.meet ? "Video call" : Cal.KIND_LABEL[e.kind]),
-        who: (e.who || []).filter((w) => w !== "me"),
+        who: (e.who || []).filter((w) => w !== "charlie"),
         day: diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : long.slice(0, 3),
         dayLong: long, time: Cal.hm(e.start), today: diff === 0,
       };

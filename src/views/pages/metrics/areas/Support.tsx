@@ -5,15 +5,15 @@ import * as M from "../model";
 import { Lollipop, TickGauge } from "../viz";
 import { sum, type AreaProps } from "./types";
 
-const CREW = ["Séamus Byrne", "Tom Walsh", "Niamh Cronin"];
-const SITES = ["Ó Riain, Glanmire", "Casey Builders", "Fitzgerald Heating", "Kelleher, Cobh", "Murphy, Douglas", "Walsh, Blarney", "Riverside Developments"];
+const CREW = ["Ruth Carroll", "Marek Nowak", "Sinéad Brennan"];
+const SITES = ["Merriwell, Dublin 2", "Wexley, Dublin 4", "Loughmere House, Wicklow", "Corrig Bay, Kerry", "St Fiacre's, Dublin 9", "Ashbourne Manor, Meath", "Lisvane Retail, Dundrum"];
 const SLA = 48;
 
 const clock = (h: number) => String(Math.floor(h)).padStart(2, "0") + ":" + (h % 1 >= 0.5 ? "30" : "00");
 const left = (hrs: number) => (hrs <= 0 ? `${Math.round(-hrs)}h over` : hrs < 1 ? `${Math.round(hrs * 60)} min` : hrs < 24 ? `${Math.floor(hrs)}h ${Math.round((hrs % 1) * 60)}m` : `${Math.floor(hrs / 24)}d ${Math.round(hrs % 24)}h`);
 
-/* Support: callbacks against target, the next visit up with a live countdown,
-   the open queue against its 48-hour promise, and first-visit fix. */
+/* Fittings & aftercare: alterations against target, the next fitting up with a live
+   countdown, the open queue against its 48-hour promise, and right first fit. */
 export default function Support({ a, color, series }: AreaProps) {
   const [now, setNow] = useState(() => Date.now());
   const [sent, setSent] = useState<Record<string, boolean>>({});
@@ -28,12 +28,12 @@ export default function Support({ a, color, series }: AreaProps) {
     const start = new Date();
     return Array.from({ length: parseInt(a.metrics[0]?.[1] || "7", 10) || 7 }, (_, i) => {
       const due = start.getTime() + ([0.7, 2.4, 5.5, 20, 30, 41, -3][i % 7] + r()) * 3600000;
-      return { id: "cb" + i, site: SITES[i % SITES.length], cause: causes[Math.floor(r() * causes.length)] || "Install fault", who: CREW[i % CREW.length], due };
+      return { id: "cb" + i, site: SITES[i % SITES.length], cause: causes[Math.floor(r() * causes.length)] || "Sleeve length", who: CREW[i % CREW.length], due };
     }).sort((x, y) => x.due - y.due);
   }, [a]);
 
   const hrsLeft = (due: number) => (due - now) / 3600000;
-  // Visits are booked into working hours, soonest promise first: next slot after now, then every 90 minutes.
+  // Fittings are booked into working hours, soonest promise first: next slot after now, then every 90 minutes.
   const queue = open.filter((o) => hrsLeft(o.due) > 0);
   const slots = useMemo(() => {
     const d = new Date(now);
@@ -67,8 +67,8 @@ export default function Support({ a, color, series }: AreaProps) {
   return (
     <>
       <div className="ma-row ma-row-a">
-        <Card title="Callbacks against target" meta={a.targetLabel || `Target ${target} a month`} style={{ "--i": 0 } as CSSProperties} actions={<Chip tone={series.cur[series.cur.length - 1] <= target ? "ok" : "warn"} dot>{under} of {series.cur.length} months on target</Chip>}>
-          <Lollipop labels={series.labels} values={series.cur} target={target} fmt={(n) => String(Math.round(n))} unit="Callbacks" />
+        <Card title="Alterations against target" meta={a.targetLabel || `Target ${target} a month`} style={{ "--i": 0 } as CSSProperties} actions={<Chip tone={series.cur[series.cur.length - 1] <= target ? "ok" : "warn"} dot>{under} of {series.cur.length} months on target</Chip>}>
+          <Lollipop labels={series.labels} values={series.cur} target={target} fmt={(n) => String(Math.round(n))} unit="Alterations" />
         </Card>
 
         <Card title="Up next" style={{ "--i": 1 } as CSSProperties} className="ma-next-card">
@@ -99,7 +99,7 @@ export default function Support({ a, color, series }: AreaProps) {
             return (
               <div key={o.id} className="ma-later">
                 <b>
-                  {s ? clock(s.h) : "–"}
+                  {s ? clock(s.h) : "-"}
                   {s?.day ? <em>tmrw</em> : null}
                 </b>
                 <span>
@@ -115,15 +115,15 @@ export default function Support({ a, color, series }: AreaProps) {
       </div>
 
       <div className="ma-row ma-row-b is-sla">
-        <Card title="First-visit fix" meta="Fixed on the first visit, this month" style={{ "--i": 2 } as CSSProperties} actions={<Chip tone="ok">{a.metrics[1]?.[2]}</Chip>}>
+        <Card title="Right first fit" meta="Fitted right first time, this month" style={{ "--i": 2 } as CSSProperties} actions={<Chip tone="ok">{a.metrics[1]?.[2]}</Chip>}>
           <TickGauge value={fix / 100} color={color}>
             <b>{a.metrics[1]?.[1]}</b>
-            <span>first-visit fix</span>
-            <em>{a.metrics[2]?.[1]} warranty cost</em>
+            <span>right first fit</span>
+            <em>{a.metrics[2]?.[1]} remake cost</em>
           </TickGauge>
         </Card>
 
-        <Card title="Open callbacks" meta={`Each one promised within ${SLA} hours`} pad={false} style={{ "--i": 3 } as CSSProperties}>
+        <Card title="Open alterations" meta={`Each one promised within ${SLA} hours`} pad={false} style={{ "--i": 3 } as CSSProperties}>
           <div className="ma-sla">
             {open.map((o, i) => {
               const h = hrsLeft(o.due);
@@ -143,11 +143,11 @@ export default function Support({ a, color, series }: AreaProps) {
                   </span>
                   {sent[o.id] ? (
                     <Chip tone="ok" dot>
-                      Dispatched
+                      Booked in
                     </Chip>
                   ) : (
                     <Btn size="sm" variant={h <= 0 ? "primary" : "secondary"} onClick={() => setSent((s) => ({ ...s, [o.id]: true }))}>
-                      Dispatch
+                      Book in
                     </Btn>
                   )}
                 </div>
@@ -156,7 +156,7 @@ export default function Support({ a, color, series }: AreaProps) {
           </div>
         </Card>
 
-        <Card title={a.splitTitle} meta="Open callbacks by cause" style={{ "--i": 4 } as CSSProperties}>
+        <Card title={a.splitTitle} meta="Open alterations by cause" style={{ "--i": 4 } as CSSProperties}>
           <RingSplit rows={rings} center={String(tot)} centerSub="OPEN" />
         </Card>
       </div>

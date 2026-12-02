@@ -1,31 +1,38 @@
 /* Seed data for Work › Canvas (pages, sheets, trackers, pipelines and files).
-   Re-skin per client like data.js: names, folders, people and contents. */
+   Re-skin per client like data.js: names, folders, people and contents.
+   DVProfessional Uniforms. Every client, order and figure here is demonstration data. */
 
 /* People who own or edit things. "me" is whoever is signed in. */
 export const CANVAS_PEOPLE = {
-  me:       {name:"Martin Kilbride", short:"Me", initials:"MK", tint:"var(--accent)"},
-  aoife:    {name:"Aoife Nolan", short:"Aoife Nolan", initials:"AN", tint:"#9fd6f0"},
-  tom:      {name:"Tom Walsh", short:"Tom Walsh", initials:"TW", tint:"#e6c78a"},
-  niamh:    {name:"Niamh Cronin", short:"Niamh Cronin", initials:"NC", tint:"#c8b4f0"},
-  seamus:   {name:"Séamus Byrne", short:"Séamus Byrne", initials:"SB", tint:"#e2a08c"},
+  me:       {name:"Charlie Hanrahan", short:"Me", initials:"CH", tint:"var(--accent)"},
+  deborah:  {name:"Deborah Veale", short:"Deborah Veale", initials:"DV", tint:"#c8b4f0"},
+  laya:     {name:"Laya", short:"Laya", initials:"LA", tint:"#a8e0c0"},
+  oscar:    {name:"Oscar", short:"Oscar", initials:"OS", tint:"#f0c48a"},
+  sinead:   {name:"Sinéad Brennan", short:"Sinéad Brennan", initials:"SB", tint:"#9fd6f0"},
+  tomas:    {name:"Tomás Kiely", short:"Tomás Kiely", initials:"TK", tint:"#e6c78a"},
+  ciara:    {name:"Ciara Doyle", short:"Ciara Doyle", initials:"CD", tint:"#e2a08c"},
+  ruth:     {name:"Ruth Carroll", short:"Ruth Carroll", initials:"RC", tint:"#9fb4ff"},
+  marek:    {name:"Marek Nowak", short:"Marek Nowak", initials:"MN", tint:"#a8e0c0"},
+  paul:     {name:"Paul Whelan", short:"Paul Whelan", initials:"PW", tint:"#9fd6f0"},
+  grainne:  {name:"Gráinne Moran", short:"Gráinne Moran", initials:"GM", tint:"#f0c48a"},
   uploaded: {name:"Uploaded", short:"Uploaded", initials:"", tint:""},
   signed:   {name:"Signatures", short:"Signatures", initials:"", tint:""}
 };
 
 export const CANVAS_FOLDERS = [
   {id:"clients", name:"Clients", parent:null},
-  {id:"casey", name:"Casey Builders", parent:"clients"},
-  {id:"dunne", name:"Dunne & Sons Ltd", parent:"clients"},
-  {id:"fitz", name:"Fitzgerald Heating", parent:"clients"},
-  {id:"riverside", name:"Riverside Developments", parent:"clients"},
+  {id:"ashbourne", name:"Ashbourne Manor Hotel", parent:"clients"},
+  {id:"merriwell", name:"The Merriwell Hotel", parent:"clients"},
+  {id:"loughmere", name:"Loughmere House", parent:"clients"},
+  {id:"kilcarra", name:"Kilcarra Golf Resort", parent:"clients"},
   {id:"os", name:"Company OS", parent:null},
   {id:"sales", name:"Sales", parent:"os"},
   {id:"accounts", name:"Accounts and finance", parent:"os"},
   {id:"hr", name:"People and HR", parent:"os"},
-  {id:"depots", name:"Depots", parent:null},
-  {id:"ballincollig", name:"Ballincollig", parent:"depots"},
-  {id:"mallow", name:"Mallow yard", parent:"depots"},
-  {id:"compliance", name:"Compliance", parent:null},
+  {id:"studio", name:"Studio", parent:null},
+  {id:"samples", name:"Samples and patterns", parent:"studio"},
+  {id:"alterations", name:"Dublin alterations", parent:"studio"},
+  {id:"production", name:"Production", parent:null},
   {id:"proposals", name:"Proposals", parent:null},
   {id:"signed", name:"Signed documents", parent:null},
   {id:"templates", name:"Templates", parent:null}
@@ -35,133 +42,151 @@ export const CANVAS_FOLDERS = [
    access: me (only me) | people (n people) | company | public (link) | records
    ago: minutes since the last activity. live: who has it open right now. */
 export const CANVAS_DOCS = [
-  {id:"d-casey-plan", title:"Casey Builders account plan 2027", kind:"page", folder:"casey", owner:"aoife", access:"people", people:3, ago:52, shared:true, live:["aoife"]},
-  {id:"d-move", title:"Ballincollig depot move", kind:"tracker", folder:"ballincollig", owner:"tom", access:"people", people:4, ago:130, shared:true, live:["tom","niamh"]},
-  {id:"d-dunne-plan", title:"Dunne & Sons recovery plan", kind:"page", folder:"dunne", owner:"me", access:"me", ago:240},
-  {id:"d-pipeline", title:"Trade account pipeline", kind:"pipeline", folder:"sales", owner:"me", access:"company", ago:60 * 20, starred:true},
-  {id:"d-monthend", title:"Month-end close checklist", kind:"tracker", folder:"accounts", owner:"aoife", access:"company", ago:60 * 26, shared:true, starred:true},
-  {id:"d-prop-river", title:"Riverside block C heating proposal", kind:"page", folder:"proposals", owner:"me", access:"people", people:2, ago:60 * 30},
-  {id:"d-quote", title:"Quote calculator", kind:"sheet", folder:"sales", owner:"me", access:"company", ago:60 * 72, starred:true, live:["aoife"]},
-  {id:"d-stock", title:"Weekly stock check", kind:"sheet", folder:"mallow", owner:"niamh", access:"company", ago:60 * 24 * 2, shared:true},
-  {id:"d-playbook", title:"Credit control playbook", kind:"page", folder:"accounts", owner:"aoife", access:"company", ago:60 * 24 * 5, shared:true},
-  {id:"d-vans", title:"Van fleet costs 2026", kind:"sheet", folder:"accounts", owner:"tom", access:"people", people:2, ago:60 * 24 * 6, shared:true},
-  {id:"f-fitz-prop", title:"Fitzgerald Heating boiler upgrade.pdf", kind:"pdf", folder:"proposals", owner:"me", access:"public", ago:60 * 24 * 7, size:"640 KB", pages:4,
-   body:["Proposal to replace the oil boiler at the Fitzgerald Heating showroom with a 30kW condensing gas combi, including flue, controls and a system flush.",
-     "Fixed price €6,840 plus VAT at 13.5%. Works take two days and the showroom stays open throughout.",
-     "Valid for 30 days. Payment on 30-day trade terms once the commissioning certificate is issued."]},
-  {id:"d-prices", title:"Price list Q1 2027", kind:"sheet", folder:"sales", owner:"me", access:"public", ago:60 * 24 * 8},
-  {id:"d-onboarding", title:"Installer onboarding", kind:"page", folder:"hr", owner:"tom", access:"company", ago:60 * 24 * 13, shared:true},
-  {id:"f-casey-fw", title:"Casey Builders framework 2026.pdf", kind:"pdf", folder:"casey", owner:"uploaded", access:"records", ago:60 * 24 * 21, size:"412 KB", pages:6,
-   body:["The framework sets the discount tiers for 2026 and the payment terms Casey Builders trade on. Tier two applies from €40k of annual spend, which they passed in August.",
-     "Pricing is fixed to the June supplier agreement, so a change on the Munster side flows through here rather than being renegotiated separately.",
-     "Termination requires sixty days' notice on either side. Nothing in the document blocks putting the account on stop for non-payment."]},
-  {id:"f-dunne-credit", title:"Dunne & Sons credit application.pdf", kind:"pdf", folder:"dunne", owner:"uploaded", access:"records", ago:60 * 24 * 19, size:"1.2 MB", pages:4,
-   body:["The original 2011 application, signed by Liam Dunne, setting a €20,000 limit against thirty-day terms.",
-     "Days-to-pay ran at twelve for most of that period and moved to seventy-four after May 2026, which is what put the account on stop.",
-     "The personal guarantee in section four is still in force and has never been called on."]},
-  {id:"f-mallow", title:"Mallow yard licence.pdf", kind:"pdf", folder:"mallow", owner:"uploaded", access:"records", ago:60 * 24 * 40, size:"220 KB", pages:3,
-   body:["Licence to occupy the yard at Mallow Business Park for storage of plumbing and heating stock. Term runs to 31 March 2028.",
-     "Rent is €1,450 a month, reviewed every two years. Hazardous materials need written consent from the landlord first."]},
-  {id:"f-gas", title:"Gas Safe certificates 2026.pdf", kind:"pdf", folder:"compliance", owner:"uploaded", access:"records", ago:60 * 24 * 55, size:"2.4 MB", pages:9,
-   body:["Current registration certificates for all nine installers. Séamus Byrne's renewal is due in January and has been booked.",
-     "Each certificate lists the categories the installer is cleared for. Commercial catering is limited to two people."]},
-  {id:"f-signed-munster", title:"Munster Plumbing supply agreement 2027 (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 13, size:"318 KB", pages:3,
-   body:["Supply agreement between Munster Plumbing Supplies and Kilbride Group for 2027. Signed by Cathal Moore and Martin Kilbride.",
-     "Prices hold to 31 March 2027, then move with the published list. Delivery to Little Island within two working days."]},
-  {id:"f-signed-fitz", title:"Fitzgerald Heating credit application (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 16, size:"204 KB", pages:2,
-   body:["Credit application from Fitzgerald Heating for a €15,000 limit on thirty-day terms. Signed by Máire Fitzgerald and Aoife Nolan."]},
-  {id:"f-signed-seamus", title:"Séamus Byrne contract variation (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 22, size:"96 KB", pages:2,
-   body:["Variation to Séamus Byrne's employment contract moving his base to Ballincollig from 1 December 2026. Signed by Séamus Byrne and Martin Kilbride."]},
-  {id:"f-signed-river", title:"Riverside Developments site access (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 29, size:"151 KB", pages:2,
-   body:["Site access agreement for block C at the Riverside scheme. Signed by Gráinne Walsh and Martin Kilbride."]},
+  {id:"d-merriwell-plan", title:"The Merriwell account plan 2027", kind:"page", folder:"merriwell", owner:"ciara", access:"people", people:3, ago:52, shared:true, live:["ciara"]},
+  {id:"d-ash-rollout", title:"Ashbourne Manor rollout", kind:"tracker", folder:"ashbourne", owner:"laya", access:"people", people:5, ago:130, shared:true, live:["laya","sinead"]},
+  {id:"d-kilcarra-margin", title:"Kilcarra margin options", kind:"page", folder:"kilcarra", owner:"me", access:"me", ago:240},
+  {id:"d-pipeline", title:"Merriwell replenishment", kind:"pipeline", folder:"merriwell", owner:"ciara", access:"company", ago:60 * 20, starred:true},
+  {id:"d-monthend", title:"Month-end close checklist", kind:"tracker", folder:"accounts", owner:"grainne", access:"company", ago:60 * 26, shared:true, starred:true},
+  {id:"d-prop-kilcarra", title:"Kilcarra Golf Resort uniform proposal", kind:"page", folder:"proposals", owner:"oscar", access:"people", people:2, ago:60 * 30, shared:true},
+  {id:"d-quote", title:"Quote calculator", kind:"sheet", folder:"sales", owner:"me", access:"company", ago:60 * 72, starred:true, live:["oscar"]},
+  {id:"d-capacity", title:"Dublin alterations capacity", kind:"sheet", folder:"alterations", owner:"sinead", access:"company", ago:60 * 24 * 2, shared:true},
+  {id:"d-ash-samples", title:"Ashbourne jacket sample rounds", kind:"page", folder:"samples", owner:"deborah", access:"company", ago:60 * 24 * 3, shared:true},
+  {id:"d-playbook", title:"Shared inbox playbook", kind:"page", folder:"sales", owner:"ciara", access:"company", ago:60 * 24 * 5, shared:true},
+  {id:"d-partners", title:"Partner spend 2026", kind:"sheet", folder:"production", owner:"tomas", access:"people", people:2, ago:60 * 24 * 6, shared:true},
+  {id:"f-swan-ash", title:"Swan sizing export, Ashbourne Manor.csv", kind:"file", folder:"ashbourne", owner:"uploaded", access:"records", ago:60 * 24 * 6, size:"38 KB", pages:1,
+   body:["Exported from Swan for PRJ-1041. One row per wearer: name, role, department, garment, recommended size and fit notes.",
+     "52 of the 60 staff across reception, concierge, restaurant and bar are measured, each with a jacket, trouser and shirt size from the Ashbourne Heritage size set. Ruth is sending the last 8 invites.",
+     "Rows marked for a fitting are the ones Ruth will see in person on the two fitting days at the hotel, 30 fittings a day."]},
+  {id:"f-wexley-waistcoat", title:"The Wexley bar waistcoat, design for approval.pdf", kind:"pdf", folder:"proposals", owner:"deborah", access:"public", ago:60 * 24 * 7, size:"2.1 MB", pages:4,
+   body:["A new waistcoat for the 18 bar staff at The Wexley Hotel, Dublin 4, prepared for Rory Tierney, Director of Food and Beverage.",
+     "Option B: bottle green moleskin with brass buttons, a straight hem and a satin back. Option A, with horn buttons and a notched hem, is set aside.",
+     "Option B is with the hotel for approval. Once it is signed off, the 18 waistcoats are made in the Dublin studio."]},
+  {id:"d-prices", title:"Catalogue prices 2026", kind:"sheet", folder:"sales", owner:"me", access:"public", ago:60 * 24 * 8},
+  {id:"d-onboarding", title:"Studio onboarding", kind:"page", folder:"hr", owner:"sinead", access:"company", ago:60 * 24 * 13, shared:true},
+  {id:"f-merriwell-agr", title:"Merriwell pricing agreement AGR-MW-26.pdf", kind:"pdf", folder:"merriwell", owner:"uploaded", access:"records", ago:60 * 24 * 21, size:"412 KB", pages:6,
+   body:["The agreement sets the prices The Merriwell Hotel orders at for 2026: the navy Larson tailored jacket at €139, navy Haven trousers at €58, white Orla shirts at €36 and the burgundy Finn waistcoat for the restaurant team at €70.",
+     "The crest is €9 a garment, from artwork v3, approved in March 2025. Orders come by email to Charlie from Hannah Byrne, HR and Uniform Coordinator, and deliveries go to the staff entrance in Dublin 2, attention Hannah Byrne.",
+     "Prices hold to 31 December 2026. Either side can review them with sixty days' notice."]},
+  {id:"f-ash-brief", title:"Ashbourne Heritage collection brief.pdf", kind:"pdf", folder:"ashbourne", owner:"uploaded", access:"records", ago:60 * 24 * 19, size:"3.4 MB", pages:8,
+   body:["The brief for Ashbourne Manor Hotel, Co. Meath, a restored Georgian house reopening as a five-star hotel in early summer 2027. Elaine Corcoran, Director of Rooms, owns it on the hotel side.",
+     "Navy wool barathea with heather-blue piping and horn buttons. A bespoke jacket made in Guimarães, a customised trouser from Łódź with a heather side tape, and a ready-to-wear shirt with the Ashbourne monogram on the collar.",
+     "60 wearers across reception, concierge, restaurant and bar, fitted on site over two days before opening."]},
+  {id:"f-loughmere-roles", title:"Loughmere House role entitlements.pdf", kind:"pdf", folder:"loughmere", owner:"uploaded", access:"records", ago:60 * 24 * 40, size:"220 KB", pages:3,
+   body:["What each role at Loughmere House, Roundwood, is issued. Front of House: 1 forest green jacket with the gold crest, 2 white shirts with a green tipped collar and 2 pairs of charcoal trousers.",
+     "New starters are requested on the portal by Aisling Furlong, HR Manager, and approved by their department manager before anything is ordered. For Front of House that is Declan Moore, Front Office Manager."]},
+  {id:"f-signed-atelier", title:"Ave Tailoring Atelier production agreement 2027 (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 13, size:"318 KB", pages:3,
+   body:["Production agreement between Ave Tailoring Atelier, Guimarães, and DVProfessional for jackets and coats in 2027. Signed by Rui Antunes and Charlie Hanrahan.",
+     "Cut, make and trim prices hold to 30 June 2027. Each batch ships to the Dublin studio for inspection before it goes to the client."]},
+  {id:"f-signed-corrig", title:"Corrig Bay Hotel uniform agreement 2027 (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 16, size:"204 KB", pages:2,
+   body:["Managed uniform agreement for the 38 wearers at Corrig Bay Hotel, Waterville, Co. Kerry, with seasonal replenishment at agreed prices. Signed by Fiona Keogh and Charlie Hanrahan."]},
+  {id:"f-signed-ruth", title:"Ruth Carroll role change (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 22, size:"96 KB", pages:2,
+   body:["Change to Ruth Carroll's contract making her Lead Fitter for on-site fitting days from 1 December 2026. Signed by Ruth Carroll and Charlie Hanrahan."]},
+  {id:"f-signed-loughmere", title:"Loughmere House portal terms (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 29, size:"151 KB", pages:2,
+   body:["Portal access and approval terms for Loughmere House, Co. Wicklow. Signed by Aisling Furlong and Charlie Hanrahan."]},
   {id:"d-tpl-proposal", title:"Proposal template", kind:"page", folder:"templates", owner:"me", access:"company", ago:60 * 24 * 34},
-  {id:"d-tpl-survey", title:"Site survey form", kind:"page", folder:"templates", owner:"seamus", access:"company", ago:60 * 24 * 41, shared:true},
-  {id:"d-tpl-costing", title:"Job costing sheet", kind:"sheet", folder:"templates", owner:"me", access:"company", ago:60 * 24 * 48},
-  {id:"b-prices-25", title:"Price list 2025", kind:"sheet", folder:"sales", owner:"me", access:"company", ago:60 * 24 * 9, binned:true},
-  {id:"b-xmas", title:"Christmas opening hours, draft", kind:"page", folder:"", owner:"niamh", access:"company", ago:60 * 24 * 3, binned:true, shared:true}
+  {id:"d-tpl-survey", title:"Fitting day form", kind:"page", folder:"templates", owner:"ruth", access:"company", ago:60 * 24 * 41, shared:true},
+  {id:"d-tpl-costing", title:"Garment costing sheet", kind:"sheet", folder:"templates", owner:"me", access:"company", ago:60 * 24 * 48},
+  {id:"b-prices-26", title:"Catalogue prices 2025", kind:"sheet", folder:"sales", owner:"me", access:"company", ago:60 * 24 * 9, binned:true},
+  {id:"b-xmas", title:"Christmas studio hours, draft", kind:"page", folder:"", owner:"sinead", access:"company", ago:60 * 24 * 3, binned:true, shared:true}
 ];
 
 /* Page contents. Each block: [type, text, checked]. Types: h1 h2 h3 p bullet number todo quote callout divider */
 export const CANVAS_PAGES = {
-  "d-casey-plan": [
-    ["callout","Tier two pricing applies from €40k of annual spend. Casey passed it in August, so every 2027 quote starts from tier two."],
+  "d-merriwell-plan": [
+    ["callout","Agreement AGR-MW-26 holds the navy Larson tailored jacket at €139, Haven trousers at €58, Orla shirts at €36 and the crest at €9 a garment. Every reorder starts from it."],
     ["h2","Where the account stands"],
-    ["p","Casey Builders are the best payers on the book: twelve days on average, €6,120 open today and nothing overdue. Most of their spend is first fix for the Carrigaline and Ballincollig schemes."],
+    ["p","The Merriwell is our steadiest managed-uniform account: 46 wearers on the register, a reorder every few weeks and nothing overdue. Most of it is Larson jackets and Haven trousers with the crest."],
     ["h2","Goals for 2027"],
-    ["todo","Get the 2027 trade terms signed. Sent through Signatures, waiting on Dermot.", false],
-    ["todo","Quote Carrigaline phase two first fix", true],
-    ["todo","Move them onto monthly statements", false],
+    ["todo","Confirm SO-5512 with Hannah: three navy Larson jackets, UK 10, with crest artwork v3", false],
+    ["todo","Set replenishment levels for each role", true],
+    ["todo","Agree the 2027 prices before AGR-MW-26 runs out on 31 December", false],
     ["h2","Contacts"],
-    ["bullet","Dermot Casey, buyer. Prefers WhatsApp for quotes and wants prices held to March."],
-    ["bullet","Accounts go to accounts@caseybuilders.ie, not to Dermot."],
-    ["quote","If you can hold the June copper price until March, the whole of phase two goes through you. Dermot, call on 14 Nov."]
+    ["bullet","Hannah Byrne, HR and Uniform Coordinator. Orders by email to Charlie and likes a confirmation the same day."],
+    ["bullet","Deliveries go to the staff entrance, attention Hannah Byrne, not to reception."],
+    ["quote","Keep the crest exactly as the last batch and we will keep ordering through you. Hannah, at the October review."]
   ],
-  "d-dunne-plan": [
-    ["callout","On stop since 11 Nov. €28,410 open across nine invoices, the oldest at 74 days."],
-    ["h2","The offer"],
-    ["p","A payment plan: €8,000 now, then €5,100 a month for four months. The stop lifts once the first payment clears, with new orders on pro-forma until the balance is under €10,000."],
-    ["h2","Next steps"],
-    ["todo","Check the personal guarantee in section four still holds", true],
-    ["todo","Call Liam Dunne before Friday", false],
-    ["todo","Send the payment plan for signature", false],
-    ["p","If Liam says no, the guarantee is the fallback. Aoife has the paperwork."]
+  "d-kilcarra-margin": [
+    ["callout","Kilcarra Golf Resort, Q-3324: €38,400 at 31.2% against a 38% threshold. It needs Charlie's decision before Oscar sends the revised proposal."],
+    ["h2","Where the margin goes"],
+    ["p","The customised Larson jackets carry most of the cost, at €148 each against €210. The 50 Finn waistcoats are customised too, at €90 a garment, and the resort crest adds an embroidery run in Dublin."],
+    ["h2","Options"],
+    ["todo","Hold the price and move the waistcoats to the Finn ready-to-wear base, which takes the margin to 38.6%", false],
+    ["todo","Check the jacket costing in Zedonk against the last Larson run", true],
+    ["todo","Agree the revised proposal with Oscar before it goes to Mark Delaney", false],
+    ["p","If none of these closes the gap, it is a call on whether to send at this price. Oscar has Mark's email and the notes from the first meeting."]
   ],
-  "d-prop-river": [
+  "d-prop-kilcarra": [
     ["h2","Scope"],
-    ["p","Heating and hot water for the 24 apartments in block C: air-to-water heat pumps, underfloor heating on every floor and a central plant room."],
-    ["bullet","Design, supply and install, including commissioning"],
-    ["bullet","BER-compliant controls in each apartment"],
-    ["bullet","Two-year labour warranty, manufacturer warranty on plant"],
+    ["p","The Kilcarra Links collection for Kilcarra Golf Resort, Co. Wexford: 80 wearers across the clubhouse, pro shop and restaurant. Prepared for Mark Delaney, Resort Operations Manager."],
+    ["bullet","80 Larson jackets, customised in links green with the resort crest"],
+    ["bullet","80 Haven trousers and 160 Orla stretch shirts, ready-to-wear"],
+    ["bullet","50 Finn waistcoats for the restaurant team"],
     ["h2","Price"],
-    ["p","€186,400 plus VAT, in three stage payments: 30% on order, 50% at first fix, 20% on commissioning."],
-    ["h2","Programme"],
-    ["p","Eleven weeks on site from the start of February, working around the dry-lining crew."]
+    ["p","€38,400 ex VAT, in two payments: 40% on sign-off and 60% on delivery."],
+    ["h2","Timeline"],
+    ["p","Ready-to-wear bases come from stock and the crest is embroidered in Dublin, so delivery is six weeks from sign-off."]
+  ],
+  "d-ash-samples": [
+    ["callout","DV-ASH-JKT for Ashbourne Manor Hotel: navy wool barathea, 280 g, with heather-blue piping and horn buttons. Approving the jacket marks the Ashbourne Heritage design ready."],
+    ["h2","v1"],
+    ["p","First toile from Deborah's sketch, with a structured shoulder and a plain lapel. Elaine Corcoran asked for a softer shoulder and the heather accent on the lapel."],
+    ["h2","v2, delayed"],
+    ["p","Softer shoulder, with heather-blue piping on the lapel and cuffs. The mill has moved the silk-blend cord by 9 days, so v2 can't be finished and the client review slipped six days."],
+    ["todo","Tomás to chase Ave Tailoring Atelier for the piping date", false],
+    ["todo","Charlie to decide on PO-6121: air freight for €1,240 wins back 6 of the 9 days", false],
+    ["todo","Tell Elaine the new review date", true],
+    ["h2","v3"],
+    ["p","The v2 shape, finished with heather cord from Ave Tailoring's own stock: the same colour, 2.5 mm against 3 mm. Elaine's GM wants to see it before the board meets on the 16th."],
+    ["todo","Review v3 in the studio", false],
+    ["todo","Send v3 photos to Elaine Corcoran", false]
   ],
   "d-playbook": [
-    ["p","How we chase, in order. Helios runs the first three steps on its own and stops at the fourth for a person."],
-    ["h2","The ladder"],
-    ["number","Day 1 past due: a friendly reminder with the invoice attached."],
-    ["number","Day 7: a second reminder, copying the account owner."],
-    ["number","Day 14: a phone call, logged against the account."],
-    ["number","Day 30: the account goes on stop. Aoife or Martin approves."],
-    ["h2","Accounts on watch"],
-    ["p","Dunne & Sons Ltd is on stop at 74 days. Fitzgerald Heating and Riverside Developments are on watch past 60 days."],
+    ["p","How orders@, hello@ and client emails to Charlie are handled. The Client Desk Agent sorts and drafts; a person sends."],
+    ["h2","The order of things"],
+    ["number","Every email is sorted by client and intent within minutes."],
+    ["number","Orders become draft sales orders, matched to the catalogue and the client's agreement."],
+    ["number","Ciara checks the draft. Nothing is written to Zedonk until the order is approved."],
+    ["number","The reply goes out from Ciara the same day."],
+    ["h2","What waits for Charlie"],
+    ["p","Prices outside an agreement, margins under the floor and any purchase commitment."],
     ["divider"],
-    ["p","Last reviewed by Aoife Nolan, November 2026."]
+    ["p","Last reviewed by Ciara Doyle, November 2026."]
   ],
   "d-onboarding": [
-    ["p","What a new installer needs in their first week, in the order they need it."],
+    ["p","What a new studio team member needs in their first week, in the order they need it."],
     ["h2","Day one"],
-    ["todo","Van keys, fuel card and the stock app on their phone", false],
-    ["todo","Gas Safe certificate copied into Compliance", false],
-    ["todo","Shadow Séamus on two jobs", false],
+    ["todo","Studio keys, the alarm code and a locker at Fashion City", false],
+    ["todo","Logins for Zedonk and the shared calendar", false],
+    ["todo","Shadow Sinéad on two alteration jobs", false],
     ["h2","By Friday"],
-    ["todo","First solo service call, checked by a senior installer", false],
-    ["todo","Timesheet and mileage set up with Accounts", false]
+    ["todo","First alteration on your own, checked by Sinéad", false],
+    ["todo","Sit in on a fitting day with Ruth", false]
   ],
   "d-tpl-proposal": [
-    ["h2","Scope"],
-    ["p","What we will do, room by room or system by system."],
+    ["h2","Collection"],
+    ["p","The look, the fabrics and who wears what."],
+    ["h2","Delivery model"],
+    ["p","Ready-to-wear, customised or bespoke, line by line."],
     ["h2","Price"],
-    ["p","The fixed price, VAT rate and stage payments."],
-    ["h2","Programme"],
-    ["p","Start date, time on site and what we need from the client."],
+    ["p","The price per garment, the order total ex VAT and the payment stages."],
+    ["h2","Timeline"],
+    ["p","Samples, production, fitting days and delivery."],
     ["h2","Terms"],
-    ["p","Valid for 30 days. Thirty-day trade terms once the commissioning certificate is issued."]
+    ["p","Valid for 30 days. Prices hold once the sample is signed off."]
   ],
   "d-tpl-survey": [
-    ["p","Fill this in on site. Photos go in the job folder."],
-    ["h2","Property"],
-    ["bullet","Address and access notes"],
-    ["bullet","Existing system and age"],
-    ["h2","Readings"],
-    ["bullet","Gas pressure at the meter"],
-    ["bullet","Flow rate and temperature at the furthest outlet"],
-    ["h2","Recommendation"],
-    ["p","What we would fit, and why."]
+    ["p","Fill this in at each fitting. Photos go in the client's folder."],
+    ["h2","Wearer"],
+    ["bullet","Name, role and department"],
+    ["bullet","Swan recommendation for each garment"],
+    ["h2","Fit"],
+    ["bullet","Size tried and size confirmed"],
+    ["bullet","Alterations needed, with measurements"],
+    ["h2","Next step"],
+    ["p","Issue now, alter in Dublin or reorder in another size."]
   ],
   "b-xmas": [
-    ["p","Counters close at 1pm on 24 Dec and reopen on 29 Dec. Mallow yard stays closed until 2 Jan."]
+    ["p","The studio closes at 1pm on 23 Dec and reopens on 5 Jan. Urgent alterations go to Sinéad by 19 Dec."]
   ],
   "t-meeting": [
     ["p","Date, time and who was there."],
@@ -176,117 +201,124 @@ export const CANVAS_PAGES = {
    fmt: per-column number format (eur | pct). bold: 1-based rows drawn bold. */
 export const CANVAS_SHEETS = {
   "d-quote": [
-    {name:"Quote", widths:{A:210, E:170}, fmt:{C:"eur", D:"eur"}, bold:[1, 11],
+    {name:"Quote", widths:{A:230, E:200}, fmt:{C:"eur", D:"eur"}, bold:[1, 8],
      rows:[
        ["Item","Qty","Unit","Total","Notes"],
-       ["Combi boiler 30kW","1","1450","=B2*C2","Includes flue kit"],
-       ["Radiator 600 x 1200","8","96.5","=B3*C3",""],
-       ["Copper pipe 15mm, 3m","24","11.8","=B4*C4",""],
-       ["Fittings pack","6","22","=B5*C5",""],
-       ["Labour, hours","18","55","=B6*C6","Two installers"],
+       ["Ashbourne Heritage jacket","60","145","=B2*C2","Bespoke, Ave Tailoring Atelier"],
+       ["Ashbourne trouser","60","65","=B3*C3","Customised Haven, Szwalnia Wisła"],
+       ["Ashbourne collar shirt","60","45","=B4*C4","Ready-to-wear Orla, monogram in Dublin"],
        [],
-       ["Subtotal","","","=SUM(D2:D6)",""],
-       ["Trade discount 8%","","","=-D8*0.08","Tier two"],
-       ["VAT 13.5%","","","=(D8+D9)*0.135",""],
-       ["Total","","","=D8+D9+D10",""]
+       ["Subtotal","","","=SUM(D2:D4)","Q-3318, ex VAT"],
+       ["VAT 23%","","","=D6*0.23",""],
+       ["Total","","","=D6+D7",""]
      ]},
-    {name:"Margins", widths:{A:210}, fmt:{B:"eur", C:"eur", D:"pct"}, bold:[1],
+    {name:"Margins", widths:{A:230}, fmt:{B:"eur", C:"eur", D:"pct"}, bold:[1, 6],
      rows:[
        ["Item","Cost","Sell","Margin"],
-       ["Combi boiler 30kW","1180","1450","=1-B2/C2"],
-       ["Radiator 600 x 1200","71","96.5","=1-B3/C3"],
-       ["Copper pipe 15mm, 3m","8.4","11.8","=1-B4/C4"],
-       ["Fittings pack","14.5","22","=1-B5/C5"],
+       ["Ashbourne Heritage jacket","84","145","=1-B2/C2"],
+       ["Ashbourne trouser","36","65","=1-B3/C3"],
+       ["Ashbourne collar shirt","25","45","=1-B4/C4"],
        [],
-       ["Average","","","=AVERAGE(D2:D5)"]
+       ["Per wearer, all three","=SUM(B2:B4)","=SUM(C2:C4)","=1-B6/C6"]
      ]}
   ],
-  "d-vans": [
-    {name:"2026", widths:{A:150}, fmt:{B:"eur", C:"eur", D:"eur", E:"eur"}, bold:[1, 9],
+  "d-partners": [
+    {name:"2026", widths:{A:190}, fmt:{C:"eur", D:"eur", E:"eur"}, bold:[1, 6],
      rows:[
-       ["Van","Fuel","Tolls","Repairs","Total"],
-       ["Van 01","4120","310","860","=SUM(B2:D2)"],
-       ["Van 02","3890","295","240","=SUM(B3:D3)"],
-       ["Van 03","4410","402","1980","=SUM(B4:D4)"],
-       ["Van 04","3760","188","3120","=SUM(B5:D5)"],
-       ["Van 05","4025","330","410","=SUM(B6:D6)"],
-       ["Van 06","2980","120","95","=SUM(B7:D7)"],
+       ["Partner","Garments","Making","Freight","Total"],
+       ["Ave Tailoring Atelier","1240","96720","6180","=C2+D2"],
+       ["Szwalnia Wisła","1860","59520","4310","=C3+D3"],
+       ["Ready-to-wear shirts","2400","40800","2150","=C4+D4"],
        [],
-       ["All vans","=SUM(B2:B7)","=SUM(C2:C7)","=SUM(D2:D7)","=SUM(E2:E7)"]
+       ["All partners","=SUM(B2:B4)","=SUM(C2:C4)","=SUM(D2:D4)","=SUM(E2:E4)"]
      ]}
   ],
-  "d-stock": [
-    {name:"Mallow yard", widths:{A:220}, bold:[1], fmt:{},
+  "d-capacity": [
+    {name:"Next week", widths:{A:240, B:180, D:200}, bold:[1, 11], fmt:{},
      rows:[
-       ["Item","Bin","Counted","System","Variance"],
-       ["Copper pipe 15mm, 3m","A-04","212","220","=C2-D2"],
-       ["Copper pipe 22mm, 3m","A-05","148","148","=C3-D3"],
-       ["Push-fit elbow 15mm","B-11","640","655","=C4-D4"],
-       ["Radiator valve pair","B-14","96","90","=C5-D5"],
-       ["Expansion vessel 18L","C-02","14","15","=C6-D6"],
-       ["Pressure relief valve","C-07","41","41","=C7-D7"]
+       ["Work","Client","Hours","Date"],
+       ["Ashbourne jacket v3 finishing","Ashbourne Manor Hotel","8","Fixed"],
+       ["Ashbourne pre-fit alterations","Ashbourne Manor Hotel","34","Fixed"],
+       ["Merriwell sleeve adjustments","The Merriwell Hotel","14","Fixed"],
+       ["Wexley banqueting jackets","The Wexley Hotel","12","Can move, due in 3 weeks"],
+       ["Corrig Bay hems","Corrig Bay Hotel","10","Fixed"],
+       ["Wexley waistcoat make","The Wexley Hotel","14","Can move"],
+       [],
+       ["Committed","","=SUM(C2:C7)",""],
+       ["Available","","80","Dublin alterations team"],
+       ["Over by","","=C9-C10","Move the Wexley banqueting jackets"]
+     ]},
+    {name:"Partners", widths:{A:200, B:120, C:220}, bold:[1], fmt:{},
+     rows:[
+       ["Partner","City","Makes","Booked, 4 weeks","Capacity","Free"],
+       ["Ave Tailoring Atelier","Guimarães","Jackets and coats","240","300","=E2-D2"],
+       ["Szwalnia Wisła","Łódź","Trousers, skirts and waistcoats","310","400","=E3-D3"]
      ]}
   ],
   "d-prices": [
-    {name:"Q1 2027", widths:{A:220}, fmt:{B:"eur", C:"eur", D:"pct"}, bold:[1],
+    {name:"2026", widths:{A:240}, fmt:{B:"eur", C:"eur", D:"pct"}, bold:[1],
      rows:[
-       ["Item","Trade","Retail","Margin"],
-       ["Combi boiler 30kW","1450","1695","=1-B2/C2"],
-       ["Heat pump 8kW","5200","6150","=1-B3/C3"],
-       ["Radiator 600 x 1200","96.5","129","=1-B4/C4"],
-       ["Thermostatic valve","18.9","26.5","=1-B5/C5"],
-       ["Underfloor manifold, 6 port","310","389","=1-B6/C6"]
+       ["Item","Cost","List","Margin"],
+       ["Larson tailored jacket","71","139","=1-B2/C2"],
+       ["Haven tailored trouser","29","62","=1-B3/C3"],
+       ["Orla stretch shirt","16","39","=1-B4/C4"],
+       ["Finn waistcoat","33","74","=1-B5/C5"],
+       ["Maeve shift dress","44","96","=1-B6/C6"],
+       ["Kenmare doorman coat","230","420","=1-B7/C7"],
+       ["Crest embroidery, per garment","3.2","9","=1-B8/C8"]
      ]}
   ],
   "d-tpl-costing": [
-    {name:"Costing", widths:{A:210}, fmt:{B:"eur", D:"eur"}, bold:[1, 7],
+    {name:"Costing", widths:{A:210}, fmt:{B:"eur", D:"eur"}, bold:[1, 8],
      rows:[
        ["Line","Unit cost","Qty","Total"],
-       ["Materials","0","1","=B2*C2"],
-       ["Labour, hours","55","0","=B3*C3"],
-       ["Hire","0","1","=B4*C4"],
-       ["Waste","0","1","=B5*C5"],
+       ["Fabric","0","1","=B2*C2"],
+       ["Trims and piping","0","1","=B3*C3"],
+       ["Cut, make and trim","0","1","=B4*C4"],
+       ["Embroidery","0","1","=B5*C5"],
+       ["Freight","0","1","=B6*C6"],
        [],
-       ["Job total","","","=SUM(D2:D5)"]
+       ["Garment total","","","=SUM(D2:D6)"]
      ]}
   ],
-  "b-prices-25": [
+  "b-prices-26": [
     {name:"2025", widths:{A:220}, fmt:{B:"eur"}, bold:[1],
-     rows:[["Item","Trade"],["Combi boiler 30kW","1390"],["Radiator 600 x 1200","92"]]}
+     rows:[["Item","List"],["Larson tailored jacket","134"],["Haven tailored trouser","60"]]}
   ]
 };
 
 /* Trackers and pipelines. who: a key of CANVAS_PEOPLE. value: euro, pipelines only. */
 export const CANVAS_BOARDS = {
-  "d-move": {view:"board",
+  "d-ash-rollout": {view:"board",
     columns:[{id:"todo", name:"Not started"},{id:"doing", name:"In progress"},{id:"done", name:"Done"}],
     cards:[
-      {id:"c1", title:"Decide on the Ballincollig lease", col:"doing", who:"me", due:"Thu", tag:"High"},
-      {id:"c2", title:"Reassign Van 04 jobs to Little Island", col:"doing", who:"tom", due:"Today", tag:"High"},
-      {id:"c3", title:"Count and move counter stock", col:"todo", who:"niamh", due:"5 Dec", tag:"Medium"},
-      {id:"c4", title:"Redirect supplier deliveries", col:"todo", who:"tom", due:"8 Dec", tag:"Medium"},
-      {id:"c5", title:"Tell trade customers about the move", col:"todo", who:"aoife", due:"10 Dec", tag:"Low"},
-      {id:"c6", title:"Back up the counter PC", col:"done", who:"niamh", due:"Done", tag:"Low"},
-      {id:"c7", title:"Get three quotes for removals", col:"done", who:"tom", due:"Done", tag:"Medium"}
+      {id:"c1", title:"Jacket sample v3 to Elaine before the board on the 16th", col:"doing", who:"deborah", due:"14 Dec", tag:"High"},
+      {id:"c2", title:"Chase the heather piping with Ave Tailoring Atelier", col:"doing", who:"tomas", due:"Today", tag:"High"},
+      {id:"c3", title:"Sign off Q-3318: €15,300 at 43.1%", col:"todo", who:"me", due:"Fri", tag:"High"},
+      {id:"c4", title:"Size run in Swan: 52 of 60 measured", col:"doing", who:"ruth", due:"7 Dec", tag:"Medium"},
+      {id:"c5", title:"Pattern digitisation and grading", col:"doing", who:"marek", due:"10 Dec", tag:"Medium"},
+      {id:"c6", title:"Shirts and collar monograms, PB-120", col:"todo", who:"sinead", due:"Waiting on sizes", tag:"Low"},
+      {id:"c7", title:"Trouser side tape sample approved", col:"done", who:"sinead", due:"Done", tag:"Medium"},
+      {id:"c8", title:"Mood boards approved by the GM", col:"done", who:"deborah", due:"Done", tag:"Low"}
     ]},
   "d-monthend": {view:"table",
     columns:[{id:"todo", name:"Not started"},{id:"doing", name:"In progress"},{id:"done", name:"Done"}],
     cards:[
-      {id:"m1", title:"Bank reconciliation, all accounts", col:"done", who:"aoife", due:"28 Nov", tag:"High"},
-      {id:"m2", title:"Accruals for November", col:"doing", who:"aoife", due:"28 Nov", tag:"Medium"},
-      {id:"m3", title:"Stock valuation from the Mallow count", col:"doing", who:"niamh", due:"29 Nov", tag:"Medium"},
-      {id:"m4", title:"Xero postings matched to the ledger", col:"todo", who:"tom", due:"29 Nov", tag:"High"},
-      {id:"m5", title:"Management pack to Martin", col:"todo", who:"aoife", due:"2 Dec", tag:"Medium"}
+      {id:"m1", title:"Bank reconciliation, all accounts", col:"done", who:"grainne", due:"28 Nov", tag:"High"},
+      {id:"m2", title:"Accruals for November", col:"doing", who:"grainne", due:"28 Nov", tag:"Medium"},
+      {id:"m3", title:"Partner invoices matched to purchase orders", col:"doing", who:"tomas", due:"29 Nov", tag:"Medium"},
+      {id:"m4", title:"Sage invoices matched to Zedonk orders", col:"todo", who:"grainne", due:"29 Nov", tag:"High"},
+      {id:"m5", title:"Management pack to Charlie", col:"todo", who:"grainne", due:"2 Dec", tag:"Medium"}
     ]},
   "d-pipeline": {view:"board",
-    columns:[{id:"new", name:"New"},{id:"quoted", name:"Quoted"},{id:"talks", name:"Negotiating"},{id:"won", name:"Won"}],
+    columns:[{id:"new", name:"Suggested"},{id:"quoted", name:"Quoted"},{id:"talks", name:"Confirming"},{id:"won", name:"Ordered"}],
     cards:[
-      {id:"p1", title:"Carrigaline Homes", col:"new", who:"me", due:"Intro call Fri", value:18400},
-      {id:"p2", title:"Bandon Heating Services", col:"new", who:"aoife", due:"Waiting on plans", value:9800},
-      {id:"p3", title:"Kinsale Builders", col:"quoted", who:"me", due:"Quote sent 18 Nov", value:12250},
-      {id:"p4", title:"O'Leary Mechanical", col:"quoted", who:"tom", due:"Quote sent 20 Nov", value:6900},
-      {id:"p5", title:"Cobh Developments", col:"talks", who:"me", due:"Pricing call Mon", value:31000},
-      {id:"p6", title:"Ó Riain, Glanmire", col:"won", who:"aoife", due:"Account opened", value:4300}
+      {id:"p1", title:"Haven trousers, spring top-up, 30", col:"new", who:"ciara", due:"Suggested Mon", value:1740},
+      {id:"p2", title:"Larson jackets for the concierge team, 4", col:"new", who:"ciara", due:"Waiting on sizes", value:592},
+      {id:"p3", title:"Orla shirts with the crest, 24", col:"quoted", who:"ciara", due:"Quote sent 25 Nov", value:1080},
+      {id:"p4", title:"Burgundy Finn waistcoats for the restaurant, 8", col:"quoted", who:"ciara", due:"Quote sent 27 Nov", value:560},
+      {id:"p5", title:"SO-5512: navy Larson jackets, UK 10, 3", col:"talks", who:"me", due:"Waiting on your yes", value:444},
+      {id:"p6", title:"October reorder, 6 jackets and 8 shirts", col:"won", who:"ciara", due:"Delivered 6 Nov", value:1248}
     ]}
 };
 
@@ -297,11 +329,11 @@ export const CANVAS_TEMPLATES = [
   {id:"t-tracker", kind:"tracker", title:"Blank tracker", sub:"Table and board views", blank:true},
   {id:"t-pipeline", kind:"pipeline", title:"Blank pipeline", sub:"Stages you drag cards through", blank:true},
   {id:"t-meeting", kind:"page", title:"Meeting notes", sub:"Who was there, decisions, actions", from:"t-meeting"},
-  {id:"t-proposal", kind:"page", title:"Client proposal", sub:"Scope, price, programme, terms", from:"d-tpl-proposal"},
-  {id:"t-survey", kind:"page", title:"Site survey", sub:"Property, readings, recommendation", from:"d-tpl-survey"},
-  {id:"t-costing", kind:"sheet", title:"Job costing", sub:"Materials, labour and a job total", from:"d-tpl-costing"},
-  {id:"t-stock", kind:"sheet", title:"Stock count", sub:"Counted against the system", from:"d-stock"},
+  {id:"t-proposal", kind:"page", title:"Client proposal", sub:"Collection, delivery model, price, timeline", from:"d-tpl-proposal"},
+  {id:"t-survey", kind:"page", title:"Fitting day form", sub:"Wearer, fit and next step", from:"d-tpl-survey"},
+  {id:"t-costing", kind:"sheet", title:"Garment costing", sub:"Fabric, making and a garment total", from:"d-tpl-costing"},
+  {id:"t-stock", kind:"sheet", title:"Capacity plan", sub:"Hours committed against hours available", from:"d-capacity"},
   {id:"t-checklist", kind:"tracker", title:"Month-end checklist", sub:"Owners, due dates, status", from:"d-monthend"},
-  {id:"t-sales", kind:"pipeline", title:"Sales pipeline", sub:"New to won, with values", from:"d-pipeline"},
+  {id:"t-sales", kind:"pipeline", title:"Replenishment pipeline", sub:"Suggested to ordered, with values", from:"d-pipeline"},
   {id:"t-onboard", kind:"page", title:"Staff onboarding", sub:"The first week, step by step", from:"d-onboarding"}
 ];

@@ -147,7 +147,7 @@ export default function Calendar({ v }: { v: any }) {
     toastTimer.current = window.setTimeout(() => setToast(null), 4200);
   };
   const q = query.trim().toLowerCase();
-  const visible = (e: M.Ev) => show[e.kind] && (who === "everyone" || !e.who || e.who.includes("me"));
+  const visible = (e: M.Ev) => show[e.kind] && (who === "everyone" || !e.who || e.who.includes("charlie"));
   const dim = (title: string) => !!q && !title.toLowerCase().includes(q);
   const past = (e: M.Ev) => e.date < todayKey || (e.date === todayKey && e.end <= now);
   const taskVisible = (t: M.Task) =>
@@ -206,7 +206,7 @@ export default function Calendar({ v }: { v: any }) {
     const t = tasks.find((x) => x.id === taskId);
     if (!t) return;
     const id = M.uid("ev");
-    setEvents((es) => [...es.filter((e) => e.id !== t.block), { id, title: t.title, date, start, end: start + mins, kind: "focus", task: t.id, who: ["me"] }]);
+    setEvents((es) => [...es.filter((e) => e.id !== t.block), { id, title: t.title, date, start, end: start + mins, kind: "focus", task: t.id, who: ["charlie"] }]);
     setTasks((ts) => ts.map((x) => (x.id === t.id ? { ...x, block: id } : x)));
     setFlash(id);
     say("Blocked " + mins + " min for “" + t.title + "”");
@@ -216,7 +216,7 @@ export default function Calendar({ v }: { v: any }) {
     const date = shown === "day" ? anchorKey : gridDays.some((d) => M.ymd(d) === todayKey) && shown !== "month" ? todayKey : M.ymd(shown === "month" ? anchor : gridDays[0]);
     const base = date === todayKey ? Math.ceil((M.nowMin() + 20) / 30) * 30 : 10 * 60;
     const start = M.clamp(base, 7 * 60, 22 * 60);
-    const ev: M.Ev = { id: M.uid("ev"), title: "New event", date, start, end: start + 60, kind: "meeting", who: ["me"] };
+    const ev: M.Ev = { id: M.uid("ev"), title: "New event", date, start, end: start + 60, kind: "meeting", who: ["charlie"] };
     setEvents((es) => [...es, ev]);
     if (shown === "month") setView("week");
     setAnchorKey(date);
@@ -242,7 +242,7 @@ export default function Calendar({ v }: { v: any }) {
         if (!clash) break;
         s = Math.ceil(clash[1] / 15) * 15;
       }
-      if (s + len <= 18 * 60) placed.push({ id: M.uid("ev"), title: t.title, date: key, start: s, end: s + len, kind: "focus", task: t.id, who: ["me"] });
+      if (s + len <= 18 * 60) placed.push({ id: M.uid("ev"), title: t.title, date: key, start: s, end: s + len, kind: "focus", task: t.id, who: ["charlie"] });
     });
     setView(view === "month" ? "week" : view);
     setAnchorKey(key);
@@ -332,7 +332,7 @@ export default function Calendar({ v }: { v: any }) {
     const d = draftRef.current;
     draftRef.current = null;
     if (!d || !draft) return;
-    const ev: M.Ev = { id: M.uid("ev"), title: "New event", date: draft.date, start: draft.a, end: Math.max(draft.b, draft.a + 15), kind: "meeting", who: ["me"] };
+    const ev: M.Ev = { id: M.uid("ev"), title: "New event", date: draft.date, start: draft.a, end: Math.max(draft.b, draft.a + 15), kind: "meeting", who: ["charlie"] };
     setEvents((es) => [...es, ev]);
     setDraft(null);
     openPop(ev.id, { left: d.rect.left, right: d.rect.right, top: d.top + ev.start * M.PX }, true);
@@ -475,7 +475,7 @@ export default function Calendar({ v }: { v: any }) {
         </div>
         <small>{M.hm(e.start)} to {M.hm(e.end)}</small>
         {h >= 74 && (e.meet ? (
-          <small className="cl-ev-meta"><Ico d="video" size={12} /> Meet</small>
+          <small className="cl-ev-meta"><Ico d="video" size={12} /> Call</small>
         ) : e.agent ? (
           <small className="cl-ev-meta"><Ico d="sparkle" size={11} /> {e.agent}</small>
         ) : e.place ? (
@@ -736,7 +736,7 @@ export default function Calendar({ v }: { v: any }) {
               {(["mine", "everyone"] as const).map((w) => (
                 <button key={w} type="button" role="menuitemradio" aria-checked={who === w} className="ui-menu-item" onClick={() => { setWho(w); setMenu(null); }}>
                   <span className="ui-menu-icon"><Ico d={w === "mine" ? "user" : "users"} size={15} /></span>
-                  <span className="ui-menu-label">{w === "mine" ? "Mine" : "Everyone at Kilbride Group"}</span>
+                  <span className="ui-menu-label">{w === "mine" ? "Mine" : "Everyone at DVProfessional"}</span>
                   {who === w && <Ico d="check" size={13} sw={2.4} className="cl-menu-check" />}
                 </button>
               ))}
@@ -780,14 +780,14 @@ export default function Calendar({ v }: { v: any }) {
           <div className="cl-pop-row"><Ico d="clock" size={14} /> {M.longDay(M.parse(popEv.date))} · {M.hm(popEv.start)} to {M.hm(popEv.end)}</div>
           {popEv.series && <div className="cl-pop-row"><Ico d="repeat" size={14} /> {M.repeatLabel(M.seriesDays(popEv.series) || [])}</div>}
           {popEv.place && <div className="cl-pop-row"><Ico d="pin" size={14} /> {popEv.place}</div>}
-          {popEv.meet && <div className="cl-pop-row"><Ico d="video" size={14} /> Google Meet</div>}
+          {popEv.meet && <div className="cl-pop-row"><Ico d="video" size={14} /> Video call</div>}
           {popEv.agent && <div className="cl-pop-row"><Ico d="sparkle" size={14} /> Run by {popEv.agent}</div>}
           {popEv.task && <div className="cl-pop-row"><Ico d="checkbox" size={14} /> Time blocked for a task in Up next</div>}
           {popEv.note && <p className="cl-pop-note">{popEv.note}</p>}
           {popEv.who && popEv.who.length > 0 && (
             <div className="cl-pop-people">
               {popEv.who.map((p) => (
-                <span key={p}><Avatar who={p} size={22} /> {p === "me" ? "You" : M.PEOPLE[p]?.name.split(" ")[0]}</span>
+                <span key={p}><Avatar who={p} size={22} /> {p === "charlie" ? "You" : M.PEOPLE[p]?.name.split(" ")[0]}</span>
               ))}
             </div>
           )}
@@ -804,8 +804,8 @@ export default function Calendar({ v }: { v: any }) {
           )}
           <div className="cl-pop-actions">
             {popEv.meet && (
-              <Btn size="sm" variant="primary" icon={<Ico d="video" size={14} />} onClick={() => { setPop(null); say("Opening Meet for “" + popEv.title + "”"); }}>
-                Join Meet
+              <Btn size="sm" variant="primary" icon={<Ico d="video" size={14} />} onClick={() => { setPop(null); say("Joining the call for “" + popEv.title + "”"); }}>
+                Join call
               </Btn>
             )}
             {popEv.kind === "routine" && (

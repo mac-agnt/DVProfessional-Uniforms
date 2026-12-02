@@ -52,7 +52,7 @@ function whenCol(n: M.Need, now: number) {
   return { big: m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d", small: "ago" };
 }
 const withWho = (m: M.Meeting) => {
-  const others = m.who.filter((w) => w !== "me").map((w) => PEOPLE[w]?.name).filter(Boolean);
+  const others = m.who.filter((w) => w !== "charlie").map((w) => PEOPLE[w]?.name).filter(Boolean);
   return [others.length ? "with " + others.join(", ") : "", m.place || (m.meet ? "Video call" : "")].filter(Boolean).join(" · ");
 };
 

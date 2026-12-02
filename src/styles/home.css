@@ -272,3 +272,11 @@
   .hm-think{animation:none;background:none;color:var(--dim)}
   .hm-bar::after{animation:none}
 }
+
+/* DVProfessional: Operations today (dv/HomeOps.tsx) */
+.hm-ops-group+.hm-ops-group{margin-top:10px}
+.hm-ops-head{display:flex;align-items:center;gap:4px;padding:0;margin:0 0 2px;border:0;background:none;font-size:11.5px;font-weight:600;color:var(--dim);cursor:pointer}
+.hm-ops-head:hover{color:var(--ink)}
+.hm-ops-row{width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;cursor:pointer;font:inherit}
+.hm-ops-row:first-of-type{border-top:0}
+.hm-ops-row:hover .hm-visit-what b{color:var(--accent)}

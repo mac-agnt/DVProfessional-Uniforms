@@ -43,7 +43,7 @@ export default function Finance({ a, color, series }: AreaProps) {
   const steps: Step[] = [
     { label: "Opening", value: collected * 0.5, total: true },
     { label: "Collected", value: collected },
-    { label: "Suppliers", value: -collected * 0.485 },
+    { label: "Makers and mills", value: -collected * 0.485 },
     { label: "Wages", value: -collected * 0.261 },
     { label: "Overheads", value: -collected * 0.086 },
     { label: "VAT", value: -collected * 0.061 },
@@ -128,11 +128,11 @@ export default function Finance({ a, color, series }: AreaProps) {
         <Card title={a.chartTitle} meta="Against the same months last year" style={{ "--i": 2 } as CSSProperties}>
           <TrendChart labels={series.labels} cur={series.cur} prev={series.prev} color={color} fmt={fmt} curLabel="This year" prevLabel="Last year" height={200} />
         </Card>
-        <Card title="Gross margin" meta="Against a 35% target" style={{ "--i": 3 } as CSSProperties} actions={<Chip tone={/^[−-]/.test(a.metrics[2]?.[2] || "") ? "bad" : "ok"}>{a.metrics[2]?.[2]}</Chip>}>
-          <TickGauge value={margin / 35} color={color}>
+        <Card title="Gross margin" meta="Against a 38% target" style={{ "--i": 3 } as CSSProperties} actions={<Chip tone={/^[−-]/.test(a.metrics[2]?.[2] || "") ? "bad" : "ok"}>{a.metrics[2]?.[2]}</Chip>}>
+          <TickGauge value={margin / 38} color={color}>
             <b>{a.metrics[2]?.[1]}</b>
             <span>gross margin</span>
-            <em>{Math.round((100 * margin) / 35)}% of target</em>
+            <em>{Math.round((100 * margin) / 38)}% of target</em>
           </TickGauge>
           <div className="ma-foot is-2">
             {[a.metrics[1], a.metrics[3]].filter(Boolean).map((m) => (

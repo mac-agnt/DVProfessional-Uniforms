@@ -5,7 +5,10 @@ import SideNav from "./SideNav";
 import type { MenuItem } from "../components/ui";
 import { ICONS } from "../logic/data";
 import TopBar from "./topbar/TopBar";
-import { MeMini, MeRow, MeStatus } from "./MeCard";
+import { MeMini, MeRow, MeViews } from "./MeCard";
+import DVPage from "./pages/dv/DVPage";
+import RecordDrawer from "./pages/dv/RecordDrawer";
+import { Toasts } from "./pages/dv/parts";
 import Metrics from "./pages/metrics/Metrics";
 import Home from "./pages/Home";
 import Brief from "./pages/brief/Brief";
@@ -65,6 +68,9 @@ function createMenu(v: any): MenuItem[] {
     { label: "New event", kbd: "E", icon: <Gly d={ICONS.visits} />, onSelect: () => thenPress(work("Calendar")?.go, () => byText("button", "New event")) },
     { label: "Send for signature", kbd: "S", icon: <Gly d={PEN} />, onSelect: () => work("Signatures")?.go() },
     "divider",
+    { label: "Order from an email", kbd: "O", icon: <Gly d={ICONS.inbox} />, onSelect: () => v.dv?.nav("Desk", "inbox") },
+    { label: "New proposal", kbd: "P", icon: <Gly d={ICONS.insights} />, onSelect: () => v.dv?.nav("Sales", "builder") },
+    "divider",
     { label: "Ask Helios", kbd: "H", icon: <Gly d={ICONS.helios} />, onSelect: () => v.toggleMini?.() },
   ];
 }
@@ -79,14 +85,14 @@ export default function AppShell({ v }: Props) {
       <nav data-rail-nav="1" style={css(v.railOuter)}>
         <div className={v.railOpen ? "rail-brand" : undefined} style={css(cat(v.railRowStyle, v.railOpen ? "" : "margin-bottom:18px"))}>
           <button className={cx("ix0", "ix1")} onClick={v.toggleRail} title={v.railLabel} style={{"width":"36px","height":"36px","flex":"none","border":"0","borderRadius":"var(--cta-r,11px)","background":"var(--accent-fill,var(--accent))","color":"var(--on-accent)","boxShadow":"var(--accent-glow,none)","cursor":"pointer","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"13px","fontWeight":"600","padding":"0","transition":"transform .2s var(--ease)"}}>
-            {"K"}
+            {"DV"}
           </button>
           <span style={css(v.brandStyle)}>
             <span style={{"display":"block","fontSize":"15px","fontWeight":"600","letterSpacing":"-.3px","color":"var(--ink)"}}>
-              {"Kilbride Group"}
+              {"DVProfessional"}
             </span>
             <span style={{"display":"block","marginTop":"2px","fontSize":"9px","fontWeight":"500","letterSpacing":".16em","color":"var(--accent)"}}>
-              {"PULSE · OPERATIONS"}
+              {"UNIFORMS · PULSE"}
             </span>
           </span>
           {v.railOpen && (
@@ -106,7 +112,7 @@ export default function AppShell({ v }: Props) {
           <>
             <div className="me-card">
               <MeRow />
-              <MeStatus />
+              <MeViews />
               <button className="ix4" onClick={v.goSettings} onPointerEnter={v.setBtnIn} onPointerLeave={v.setBtnOut} style={{"position":"relative","width":"100%","height":"44px","marginTop":"12px","display":"flex","alignItems":"center","gap":"10px","padding":"0 5px 0 16px","background":"var(--surface-2)","border":"1px solid var(--border)","borderRadius":"999px","color":"var(--ink)","fontSize":"14px","fontWeight":"600","letterSpacing":"-.1px","cursor":"pointer","overflow":"hidden","isolation":"isolate","boxShadow":"0 1px 0 rgba(255,255,255,.05) inset,0 2px 8px rgba(0,0,0,.18)","transition":"border-color .4s var(--ease)"}}>
                 <span style={css(v.setDotStyle)} />
                 <span style={css(v.setSheen)} />
@@ -145,10 +151,10 @@ export default function AppShell({ v }: Props) {
               <MeMini />
               <span style={css(v.brandStyle)}>
                 <span style={{"display":"block","fontSize":"14px","fontWeight":"500","color":"var(--ink)"}}>
-                  {"Martin Kilbride"}
+                  {"Charlie Hanrahan"}
                 </span>
                 <span style={{"display":"block","marginTop":"2px","fontSize":"12px","color":"var(--faint)"}}>
-                  {"Kilbride Group · Owner"}
+                  {"DVProfessional · Managing Director"}
                 </span>
               </span>
             </div>
@@ -187,6 +193,7 @@ export default function AppShell({ v }: Props) {
           {v.isAgents && !v.agentsApprovals && !v.agentsOrg && <Agents v={v} />}
           {v.agentsOrg && <OrgChart v={v} />}
           {v.agentsApprovals && <AgentsApprovals v={v} />}
+          {v.isDV && <DVPage v={v} />}
         </div>
       </main>
       {v.showFab && (
@@ -211,6 +218,8 @@ export default function AppShell({ v }: Props) {
       {v.newRec?.open && <NewRecordDialog v={v} />}
       {v.paletteOpen && <CommandPalette v={v} />}
       {v.bgGallery?.open && <BackgroundGallery v={v} />}
+      <RecordDrawer v={v} />
+      <Toasts />
     </div>
     </>
   );

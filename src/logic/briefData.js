@@ -10,23 +10,22 @@
 /* Every tool the brief read this morning and when it last synced. A source may carry `failed`,
    the reason it did not come through; the demo has none, so the rail reads "Every tool came through". */
 export const BRIEF_SOURCES = {
-  gmail:    {name:"Gmail", abbr:"GM", tint:"#f07a9d", synced:"06:59"},
-  whatsapp: {name:"WhatsApp", abbr:"WA", tint:"#5fe0a8", synced:"06:52"},
-  phone:    {name:"Phone line", abbr:"PH", tint:"#e6c78a", synced:"06:30"},
-  sage:     {name:"Sage", abbr:"SG", tint:"#6ad0f0", synced:"06:58"},
-  hubspot:  {name:"HubSpot", abbr:"HS", tint:"#f0994b", synced:"06:54"},
-  google:   {name:"Google reviews", abbr:"GO", tint:"#9fb4ff", synced:"06:40"},
-  calendar: {name:"Calendar", abbr:"CA", tint:"#c8b4f0", synced:"07:00"},
-  pulse:    {name:"Pulse", abbr:"PL", tint:"var(--accent)", synced:"07:00"},
-  xero:     {name:"Xero", abbr:"XR", tint:"#8fa6ff", synced:"06:56"}
+  outlook:  {name:"Outlook", abbr:"OL", tint:"#6ab0f0", synced:"08:19"},
+  phone:    {name:"Phone line", abbr:"PH", tint:"#e6c78a", synced:"08:10"},
+  zedonk:   {name:"Zedonk", abbr:"ZD", tint:"#c8b4f0", synced:"08:16"},
+  sage:     {name:"Sage", abbr:"SG", tint:"#5fe0a8", synced:"08:14"},
+  swan:     {name:"Swan", abbr:"SW", tint:"#f0a8c8", synced:"08:12"},
+  excel:    {name:"Excel order sheets", abbr:"XL", tint:"#a8e0c0", synced:"07:45"},
+  calendar: {name:"Outlook calendar", abbr:"CA", tint:"#9fb4ff", synced:"08:15"},
+  pulse:    {name:"Pulse", abbr:"PL", tint:"var(--accent)", synced:"08:20"}
 };
 
 export const BRIEF = {
-  compiledAt: "07:00",
+  compiledAt: "08:20",
   readMins: 6,
   /* calm | watch | act: the chip beside the date */
   status: "watch",
-  headline: "Two things need you before lunch: the Munster order and the Ballincollig lease.",
+  headline: "The Ashbourne jacket sample is six days late, and your sign-off on the €15,300 order is what lets Guimarães win the time back.",
 
   /* Needs you: at most three, the decisions only the owner can make.
      kind: decision | deadline | overdue | risk.
@@ -35,20 +34,23 @@ export const BRIEF = {
      sync ties an item to the rest of Pulse: inbox = an ITEMS key, approval = an Approvals id.
      joined: one fact per tool about the same record. Make one item do this: it is the line that sells. */
   needs: [
-    {id:"po", kind:"decision", title:"Approve PO-4471, €14,280 to Munster Plumbing",
-     why:"€4,280 over your sign-off, so it came to you. Both lines feed {in:2}'s jobs at June prices.",
-     sources:["pulse","sage","gmail"],
+    {id:"sample", kind:"risk", title:"Ashbourne jacket sample v2 is six days late",
+     why:"The heather piping is late from the mill, so Elaine's review slipped six days and now threatens the first fitting day. Ave Tailoring Atelier can make v3 within three days of the piping landing.",
+     sources:["zedonk","outlook","pulse"],
+     primary:{label:"See recovery plan", ask:"How do we protect the first Ashbourne fitting day?"}, secondary:{label:"Not today", done:"Moved to {in:1}"},
+     sync:{inbox:"sample"}},
+    {id:"merriwell", kind:"decision", title:"Merriwell order ready: three Larson jackets, €444",
+     joined:[["outlook","Hannah Byrne asked at 08:12 for three navy Larson jackets in size 10, with the crest"],
+             ["zedonk","Matched to LAR-JKT-NVY-W10, crest artwork v3 on file"],
+             ["pulse","Priced on agreement AGR-MW-26: €139 a jacket plus €9 for the crest"],
+             ["sage","Account paid up to date after last night's payment"]],
+     primary:{label:"Create SO-5512", done:"SO-5512 created"}, secondary:{label:"Ask", ask:"What does the Merriwell order look like?"},
+     sync:{inbox:"merriwell"}},
+    {id:"signoff", kind:"decision", title:"Sign off Ashbourne Manor, €15,300",
+     why:"Margin is 43.1%, well above your 38% line. Your yes and the confirmed quantities unlock PB-118, and Guimarães can then bring the jackets forward a week.",
+     sources:["pulse","zedonk","sage"],
      primary:{label:"Approve", done:"Approved"}, secondary:{label:"View order", open:"a1"},
-     sync:{inbox:"po", approval:"a1"}},
-    {id:"lease", kind:"deadline", title:"Ballincollig lease: renew or walk",
-     why:"Notice closes {in:2}. The depot brings in 38% of counter revenue, and rent is 4.1% of that. The landlord emailed new terms last night.",
-     sources:["pulse","sage","gmail"],
-     primary:{label:"Prep me", ask:"Should we renew the Ballincollig lease?"}, secondary:{label:"Not today", done:"Moved to {in:1}"},
-     sync:{inbox:"task"}},
-    {id:"dunne", kind:"overdue", title:"Dunne & Sons: send the instalment offer",
-     joined:[["sage","Owes €28,410, now 74 days late"], ["pulse","Still ordering every week at the counter"],
-             ["gmail","Two reminders unanswered"], ["phone","Liam rang at 18:42 asking to spread it out"]],
-     primary:{label:"Send offer", done:"Offer sent"}, secondary:{label:"Ask", ask:"What changed on Dunne & Sons?"}}
+     sync:{approval:"a1"}}
   ],
 
   /* Everything else that happened, one area each, always in this order:
@@ -61,168 +63,173 @@ export const BRIEF = {
      otherwise initials + tint, otherwise the source's own badge.
      tone: ok | warn | bad | accent | neutral */
   areas: [
-    {id:"inbox", title:"Inbox", tab:"Inbox", sources:["gmail"],
-     summary:"63 emails since 6pm. Six are worth your time and two need a reply today. Pulse filed the rest.",
-     footer:"57 others filed: 31 newsletters and promotions, 14 supplier updates and 12 internal threads.",
+    {id:"inbox", title:"Inbox", tab:"Inbox", sources:["outlook"],
+     summary:"48 emails to orders@ and hello@ since 6pm. Six are worth your time and two need a reply today. The Client Desk Agent filed the rest.",
+     footer:"42 others filed: 19 mill and supplier updates, 14 newsletters and 9 internal threads.",
      items:[
-       {id:"e-hegarty", who:"Brian Hegarty", org:"Hegarty Property", person:"brian", at:"21:12", tag:["Needs reply","warn"],
-        title:"Ballincollig lease: renewal terms",
-        text:"Offers two more years at the same rent if you sign before the notice closes on {in:2}, and wants a call this week to agree it.",
-        note:"This is the lease decision at the top. Pulse put the new terms on the lease record.",
-        action:{label:"Draft reply", done:"Reply drafted"}, source:"gmail"},
-       {id:"e-casey", who:"Dermot Casey", org:"Casey Builders", person:"dermot", at:"19:46", tag:["Needs reply","warn"],
-        title:"Can {in:2}'s delivery move a day?",
-        text:"Phase two isn't ready for the copper, so he is asking to take {in:2}'s delivery at 8am the next morning instead.",
-        note:"Pulse checked the board: Van 02 has room that morning. A yes is drafted.",
-        action:{label:"Send yes", done:"Yes sent"}, source:"gmail"},
-       {id:"e-oriain", who:"Paul Ó Riain", org:"Ó Riain, Glanmire", initials:"PR", tint:"#a8e0c0", at:"18:40", tag:["Complaint","bad"],
-        title:"New boiler is knocking",
-        text:"The boiler Séamus swapped two weeks ago knocks when the heating comes on. He'd like someone out before the weekend.",
-        note:"Second callback on this site this quarter. Séamus is free {in:2} morning.",
-        action:{label:"Book Séamus", done:"Séamus booked"}, source:"gmail"},
-       {id:"e-fitz", who:"Máire Fitzgerald", org:"Fitzgerald Heating", initials:"MF", tint:"#e6c78a", at:"18:22", tag:["Decide","warn"],
-        title:"Credit limit for a school contract",
-        text:"Wants their limit raised from €10,000 to €15,000 to take on a school heating job in Midleton.",
-        note:"They are 63 days on €9,240 right now. Credit Control would wait until that clears.",
-        action:{label:"Ask Pulse", ask:"Should we raise Fitzgerald Heating's credit limit?"}, source:"gmail"},
-       {id:"e-munster", who:"Cathal Moore", org:"Munster Plumbing", initials:"CM", tint:"#c8b4f0", at:"18:05", tag:["FYI","neutral"],
-        title:"PO-4471 pricing confirmed",
-        text:"Confirms the June prices hold to the end of the month and the order ships the day you approve it.",
-        note:"That is the order waiting at the top of this brief.",
-        action:{label:"View order", open:"a1"}, source:"gmail"},
-       {id:"e-revenue", who:"Revenue", org:"revenue.ie", initials:"RV", tint:"#9fd6f0", at:"06:12", tag:["FYI","neutral"],
-        title:"VAT return received",
-        text:"The return Aoife filed on Friday is processed. Nothing more to pay.", source:"gmail"}
+       {id:"e-merriwell", who:"Hannah Byrne", org:"The Merriwell Hotel", initials:"HB", tint:"#9fd6f0", at:"08:12", tag:["Order","accent"],
+        title:"Three more navy Larson jackets, size 10",
+        text:"Asks for three additional navy Larson jackets in size 10, with the usual embroidered crest.",
+        note:"The Client Desk Agent turned it into SO-5512 at agreement prices. It is waiting at the top of this brief.",
+        sync:{inbox:"merriwell"}, source:"outlook"},
+       {id:"e-elaine", who:"Elaine Corcoran", org:"Ashbourne Manor Hotel", initials:"EC", tint:"#c8b4f0", at:"21:04", tag:["Needs reply","warn"],
+        title:"Does the jacket review still hold?",
+        text:"Heard the sample is running late and wants to know whether the review still happens this week. Her general manager is asking about the fitting days.",
+        note:"Pulse drafted a reply that keeps the review and gives the v3 date once the mill confirms the piping.",
+        action:{label:"Draft reply", done:"Reply drafted"}, source:"outlook"},
+       {id:"e-corrig", who:"Corrig Bay Hotel", org:"Co. Kerry", initials:"CB", tint:"#a8e0c0", at:"19:22", tag:["Needs reply","warn"],
+        title:"When does the top-up arrive?",
+        text:"Housekeeping asks when this week's replenishment lands. They have two starters next week among their 38 wearers.",
+        note:"Paul has the courier booked to leave Ballymount {in:1}. A reply with the tracking is drafted.",
+        action:{label:"Send reply", done:"Reply sent"}, source:"outlook"},
+       {id:"e-wexley", who:"The Wexley Hotel", org:"Dublin 4", initials:"WX", tint:"#e6c78a", at:"18:40", tag:["FYI","neutral"],
+        title:"Four banqueting jackets in for alteration",
+        text:"Sent four banqueting jackets for alteration and asks for them back within three weeks.",
+        note:"That work sits in next week's studio overrun. Moving it a week still gets them back in time.",
+        source:"outlook"},
+       {id:"e-brennock", who:"Brennock Hall", org:"Co. Kildare", initials:"BH", tint:"#f0c48a", at:"18:05", tag:["FYI","neutral"],
+        title:"Consultation confirmed, 120 wearers",
+        text:"Confirmed this week's creative consultation for a full uniform refresh and sent floor plans of front of house.",
+        note:"Oscar owns it. Deborah joins him on site.", source:"outlook"},
+       {id:"e-mill", who:"Tomás Kiely", org:"Production", person:"tomas", at:"17:48", tag:["FYI","neutral"],
+        title:"Heather piping now ships {in:1}",
+        text:"The mill confirmed the heather-blue piping leaves {in:1}, six days later than booked.",
+        note:"That is why the Ashbourne review slipped. The recovery plan is under Needs you.", source:"outlook"}
      ]},
 
-    {id:"messages", title:"Messages and calls", tab:"Messages", sources:["whatsapp","phone"],
-     summary:"A voicemail and three WhatsApps since you left. Liam Dunne wants to talk about paying in instalments.",
+    {id:"messages", title:"Messages and calls", tab:"Messages", sources:["phone","pulse"],
+     summary:"A voicemail and three team notes since you left. Ruth needs an answer on the Ashbourne fitting days.",
      items:[
-       {id:"c-dunne", who:"Liam Dunne", org:"Dunne & Sons", initials:"LD", tint:"#e2a08c", at:"18:42", tag:["Voicemail","accent"],
-        title:"Voicemail, 48 seconds",
-        text:"“Martin, it's Liam. I know we're behind. Can we talk about spreading it over a couple of months? Ring me back.”",
-        note:"Fits the instalment offer at the top. Send it first, then call him.",
+       {id:"c-kilcarra", who:"Kilcarra Golf Resort", org:"General manager", initials:"KG", tint:"#e2a08c", at:"18:36", tag:["Voicemail","accent"],
+        title:"Voicemail, 41 seconds",
+        text:"“Charlie, we like the proposal. If you can sharpen the price on the outerwear, we can sign this month.”",
+        note:"Any cut on the outerwear takes the margin further under your 38% line. The proposal is under Customers.",
         action:{label:"Call back", done:"Called back"}, source:"phone"},
-       {id:"c-mckenna", who:"Ger McKenna", org:"McKenna Transport", initials:"GM", tint:"#9fd6f0", at:"20:31", tag:["Needs reply","warn"],
-        title:"Asking for 30-day terms",
-        text:"Got the quote for the fleet depot fit-out and asks whether you can do 30-day terms on it.",
-        note:"New account. Credit Control suggests 14 days until the first two invoices are paid.",
-        action:{label:"Draft reply", done:"Reply drafted"}, source:"whatsapp"},
-       {id:"c-tom", who:"Tom Walsh", org:"Yard group", person:"tom", at:"22:14", tag:["FYI","neutral"],
-        title:"Van 04 is off until {in:3}",
-        text:"The garage is waiting on a part. He has doubled up Séamus and Kev on the Glanmire run so nothing drops.",
-        note:"Seven of the eleven late jobs are on Van 04's routes.", source:"whatsapp"},
-       {id:"c-niamh", who:"Niamh Cronin", org:"Counter group", person:"niamh", at:"06:51", tag:["FYI","neutral"],
-        title:"Two credit calls passed to Aoife",
-        text:"Two trade customers asked for more credit at the counter yesterday. The counter assistant won't make that call, so she handed them up.",
-        source:"whatsapp"}
-     ]},
-
-    {id:"money", title:"Money", tab:"Money", sources:["sage","xero"],
-     summary:"€7,300 came in overnight from two customers and 148 invoices posted to Xero. Debt over 60 days is up, and nearly all of it is Dunne & Sons.",
-     numbers:[
-       {label:"Cash collected", value:"€368k", delta:"+4%", tone:"up", note:"on a normal month", source:"sage",
-        spark:[.5,.56,.5,.62,.58,.68,.66,.74,.8]},
-       {label:"Overdue debt", value:"€41.2k", delta:"+€8.4k", tone:"down", note:"nearly all Dunne & Sons", source:"sage",
-        spark:[.3,.34,.4,.38,.46,.5,.6,.7,.84]}
-     ],
-     items:[
-       {id:"m-casey", who:"Casey Builders", at:"23:10", tag:["Paid","ok"],
-        title:"Paid €6,120 against INV-10388",
-        text:"Matched to the invoice and cleared. They pay in 12 days on average now, the best on the ledger.", source:"sage"},
-       {id:"m-glanmire", who:"Glanmire Mechanical", at:"06:30", tag:["Paid","ok"],
-        title:"Paid €1,180, on time",
-        text:"Their account is clear again.", source:"sage"},
-       {id:"m-riverside", who:"Riverside Developments", at:"Yesterday", tag:["Chased","neutral"],
-        title:"€3,560 is now 61 days old",
-        text:"Credit Control sent the second reminder yesterday. They accepted a new quote last night, so a friendly call should do it.",
-        action:{label:"Who owes us", ask:"Who owes us money?"}, source:"sage"},
-       {id:"m-xero", who:"Xero", at:"02:14", tag:["Posted","ok"],
-        title:"148 invoices posted overnight",
-        text:"Every invoice raised yesterday is in Xero, and the ledger matches Pulse line for line.",
-        note:"Ops Watchdog renewed the connection at 02:14, before its token lapsed. Nothing queued.",
-        source:"xero"}
-     ]},
-
-    {id:"customers", title:"Customers and sales", tab:"Customers", sources:["hubspot","google","pulse"],
-     summary:"Best month for enquiries this year. A new fleet customer came in overnight, one quote was won and one is about to lapse.",
-     numbers:[
-       {label:"Enquiries", value:"184", delta:"Best this year", tone:"up", note:"mostly referrals", source:"hubspot",
-        spark:[.3,.4,.36,.5,.46,.6,.58,.7,.86]},
-       {label:"Quotes won", value:"41%", delta:"−3pt", tone:"down", note:"bigger quotes are slower to close", source:"hubspot",
-        spark:[.7,.66,.7,.6,.62,.55,.58,.5,.48]}
-     ],
-     items:[
-       {id:"s-mckenna", who:"McKenna Transport", at:"20:02", tag:["New lead","accent"],
-        title:"Fleet depot fit-out, Little Island",
-        text:"Web enquiry for heating and plumbing in a new 14-van depot. Sales Agent scored it 82 out of 100 and replied within four minutes.",
-        note:"Their WhatsApp about terms is under Messages.",
-        action:{label:"Book a call", done:"Call booked"}, source:"hubspot"},
-       {id:"s-riverside", who:"Riverside Developments", at:"21:30", tag:["Won","ok"],
-        title:"Accepted the block C quote, €18,240",
-        text:"Tom's quote went out on Monday and was accepted by email last night. Pulse opened the job and booked the survey.", source:"hubspot"},
-       {id:"s-kelleher", who:"Kelleher, Cobh", at:"Ends {in:2}", tag:["Expiring","warn"],
-        title:"Bathroom refit quote, €4,950",
-        text:"Two follow-ups and no reply. The quote lapses on {in:2} and the prices go with it.",
-        note:"A short note from you lands better than a third reminder.",
-        action:{label:"Send nudge", done:"Nudge sent"}, source:"hubspot"},
-       {id:"s-casey", who:"Casey Builders", at:"21:41", tag:["Signed","ok"],
-        title:"Phase two variation signed, €2,400",
-        text:"Dermot signed the variation for the extra radiators in Pulse. It is filed against the job and the framework.", source:"pulse"},
-       {id:"s-review", who:"Siobhán K.", at:"20:47", tag:["5 stars","ok"],
-        title:"New Google review",
-        text:"“Séamus was in and out in an hour and left the place spotless. Will be using Kilbride again.”",
-        action:{label:"Reply", done:"Reply posted"}, source:"google"}
-     ]},
-
-    {id:"operations", title:"Jobs and operations", tab:"Jobs", sources:["pulse","calendar"],
-     summary:"Eleven jobs are late, mostly on Van 04's routes. Today's board is covered, with no slack if anyone calls in sick.",
-     numbers:[
-       {label:"Late jobs", value:"11", delta:"7 at Ballincollig", tone:"down", note:"since Van 04 went off the road", source:"pulse",
-        spark:[.3,.36,.3,.44,.4,.5,.56,.7,.85]},
-       {label:"Jobs completed", value:"126", delta:"+4", tone:"up", note:"last 30 days", source:"pulse",
-        spark:[.5,.6,.5,.66,.6,.7,.66,.76,.84]}
-     ],
-     items:[
-       {id:"o-board", who:"Today's board", at:"07:00", tag:["9 jobs","neutral"],
-        title:"Nine jobs, two crews doubled",
-        text:"With Van 04 off the road, Tom has paired crews on the Glanmire and Douglas runs. Everything is covered.", source:"pulse"},
-       {id:"o-visit", who:"Depot check", at:"{in:2} 09:00", tag:["Assigned","ok"],
-        title:"Séamus has {in:2}'s depot check",
-        text:"Visit Scout assigned him overnight. He is the only installer free that morning.",
-        action:{label:"Confirm", done:"Confirmed"}, sync:{inbox:"visit"}, source:"pulse"},
-       {id:"o-stock", who:"Stock Watch", at:"06:45", tag:["Low stock","warn"],
-        title:"Two lines below reorder point",
-        text:"22mm copper tube and compression elbows run short before {in:2}'s jobs.",
-        note:"PO-4471 covers both the moment you approve it.",
-        action:{label:"View order", open:"a1"}, source:"pulse"},
-       {id:"o-cert", who:"Certificates", at:"Yesterday", tag:["Booked","ok"],
-        title:"Séamus's gas safe renewal is booked",
-        text:"His registration runs to 14 November. The sixty-day reminder went out and the renewal is in the diary this week.",
+       {id:"c-tomas", who:"Tomás Kiely", org:"Production", person:"tomas", at:"19:48", tag:["FYI","neutral"],
+        title:"Guimarães can bring PB-118 forward",
+        text:"Ave Tailoring Atelier can move the Ashbourne jackets up a week if the order is confirmed by {in:1}.",
+        note:"That wins back most of the six days. It needs your sign-off first.", source:"pulse"},
+       {id:"c-ruth", who:"Ruth Carroll", org:"Fitting", person:"ruth", at:"21:15", tag:["Needs reply","warn"],
+        title:"Hold the Ashbourne fitting days?",
+        text:"Asks whether to keep both fitting days at the hotel or wait until the jacket sample is approved.",
+        note:"The recovery plan keeps both days if the sign-off goes through today.",
+        action:{label:"Reply", done:"Replied"}, source:"pulse"},
+       {id:"c-sinead", who:"Sinéad Brennan", org:"Studio", person:"sinead", at:"07:52", tag:["FYI","neutral"],
+        title:"Wexley jackets are in",
+        text:"The four Wexley banqueting jackets came in yesterday. She has them pencilled in for next week.",
         source:"pulse"}
+     ]},
+
+    {id:"money", title:"Money", tab:"Money", sources:["sage"],
+     summary:"€5,225 came in overnight from two customers. Lisvane Retail is querying one invoice, and Gráinne is on it.",
+     numbers:[
+       {label:"Owed to us", value:"€84.2k", delta:"−€5.2k", tone:"up", note:"after last night's payments", source:"sage",
+        spark:[.7,.74,.68,.72,.66,.7,.62,.6,.52]},
+       {label:"Invoiced this month", value:"€71.4k", delta:"+8%", tone:"up", note:"on a normal month", source:"sage",
+        spark:[.4,.46,.42,.5,.56,.52,.6,.66,.74]}
+     ],
+     items:[
+       {id:"m-merriwell", who:"The Merriwell Hotel", at:"23:10", tag:["Paid","ok"],
+        title:"Paid €3,960 against INV-7764",
+        text:"Matched to last month's uniform management invoice and cleared in Sage.", source:"sage"},
+       {id:"m-fiacre", who:"St Fiacre's Clinic", at:"06:30", tag:["Paid","ok"],
+        title:"Paid €1,265 for tunic replenishment",
+        text:"On time. Their account is clear again.", source:"sage"},
+       {id:"m-lisvane", who:"Lisvane Retail", at:"Yesterday", tag:["Query","warn"],
+        title:"Querying INV-7781, €2,180",
+        text:"Their accounts team queried the delivery charges on it. Gráinne is checking them against Paul's dispatch notes.",
+        note:"Nothing else on their 14-store account is open.",
+        action:{label:"Ask", ask:"What is the Lisvane Retail query on INV-7781?"}, source:"sage"},
+       {id:"m-bank", who:"Sage bank feed", at:"07:40", tag:["Matched","ok"],
+        title:"Every overnight payment matched",
+        text:"Both payments that landed overnight are matched to their invoices. Nothing is left unallocated.",
+        source:"sage"}
+     ]},
+
+    {id:"customers", title:"Customers and sales", tab:"Customers", sources:["zedonk","swan","excel","pulse"],
+     summary:"Ashbourne is the big one in flight. Brennock Hall's consultation is booked, and Kilcarra's proposal needs a margin call from you.",
+     numbers:[
+       {label:"Orders this week", value:"14", delta:"+3", tone:"up", note:"mostly managed-uniform top-ups", source:"zedonk",
+        spark:[.4,.5,.44,.56,.5,.6,.58,.66,.78]},
+       {label:"Open requests", value:"23", delta:"+5", tone:"down", note:"Wexley and Corrig Bay are the oldest", source:"pulse",
+        spark:[.4,.38,.44,.42,.5,.48,.56,.62,.7]}
+     ],
+     items:[
+       {id:"s-kilcarra", who:"Kilcarra Golf Resort", at:"Proposal", tag:["Decide","warn"],
+        title:"€38,400 proposal at 31.2% margin",
+        text:"The Commercial Assistant costed it from Zedonk. It lands at 31.2%, below your 38% line, mostly on the outerwear.",
+        note:"Approve the exception or re-price the outerwear. Their voicemail is under Messages.",
+        action:{label:"View proposal", open:"a2"}, sync:{inbox:"margin", approval:"a2"}, source:"zedonk"},
+       {id:"s-loughmere", who:"Loughmere House", at:"21:30", tag:["New starter","accent"],
+        title:"Darragh Kenny starts next Monday",
+        text:"Aisling Furlong added Darragh Kenny, Front of House Associate. Swan recommends a 40R jacket, a 15.5 shirt and 32R trousers.",
+        note:"One jacket is in their stockroom. Once the department manager approves, the Uniform Management Agent reserves it and requests the other four items.",
+        source:"swan"},
+       {id:"s-brennock", who:"Brennock Hall", at:"This week", tag:["Booked","ok"],
+        title:"Creative consultation, 120 wearers",
+        text:"Oscar and Deborah meet them on site about a full front-of-house refresh. Oscar has the brief and the floor plans.",
+        source:"pulse"},
+       {id:"s-wexley", who:"The Wexley Hotel", at:"This week", tag:["Design","neutral"],
+        title:"Bar waistcoat design review",
+        text:"Deborah presents the new bar waistcoat, built on the Finn waistcoat. Once it is approved, Szwalnia Wisła can sample it.",
+        source:"pulse"},
+       {id:"s-fiacre", who:"St Fiacre's Clinic", at:"06:55", tag:["Imported","ok"],
+        title:"Tunic order read from their Excel sheet",
+        text:"Their replenishment for ready-to-wear tunics came in on the old Excel template. Pulse read and checked it: 18 tunics in four sizes, nothing missing.",
+        source:"excel"}
+     ]},
+
+    {id:"operations", title:"Studio and production", tab:"Studio", sources:["pulse","swan","calendar"],
+     summary:"The Dublin studio is 12 hours over next week. Partners are on schedule, apart from the Ashbourne jackets waiting on the piping.",
+     numbers:[
+       {label:"Studio hours next week", value:"92 of 80", delta:"12 over", tone:"down", note:"Dublin alterations", source:"pulse",
+        spark:[.4,.46,.5,.48,.56,.6,.7,.78,.9]},
+       {label:"Swan sizes in", value:"52 of 60", delta:"+9", tone:"up", note:"Ashbourne wearers sized", source:"swan",
+        spark:[.1,.18,.24,.3,.38,.46,.52,.6,.68]}
+     ],
+     items:[
+       {id:"o-capacity", who:"Studio capacity", at:"Next week", tag:["Over","warn"],
+        title:"92 hours booked against 80",
+        text:"Ashbourne pre-fit alterations, the Wexley banqueting jackets and the Merriwell sleeve adjustments all land in the same week.",
+        note:"The Operations Coordinator suggests moving 12 hours of Wexley work to the following week. No client date moves.",
+        action:{label:"Move Wexley hours", done:"12 hours moved"}, sync:{inbox:"capacity"}, source:"pulse"},
+       {id:"o-pb118", who:"PB-118, Ashbourne jackets", at:"Guimarães", tag:["Waiting","warn"],
+        title:"Opens on sign-off and quantities",
+        text:"Ave Tailoring Atelier is holding slots. The batch opens once your sign-off and the confirmed quantities are both in.",
+        action:{label:"View order", open:"a1"}, source:"pulse"},
+       {id:"o-batches", who:"PB-119 and PB-120", at:"07:30", tag:["On track","ok"],
+        title:"Trousers and shirts on schedule",
+        text:"Szwalnia Wisła has the trouser cloth booked in Łódź, and the shirts are on order for embroidery in Dublin.",
+        source:"pulse"},
+       {id:"o-fitting", who:"Fitting days", at:"In 10 weeks", tag:["Held","ok"],
+        title:"Two Ashbourne fitting days held",
+        text:"Ruth has two days at the hotel for 60 wearers. 41 have their Swan sizes in.",
+        note:"The recovery plan keeps both days.", source:"calendar"}
      ]}
   ],
 
   /* who = a person key in calendarData.js (CAL_PEOPLE). state: in | free | out | stretched */
   team: {
-    summary: "12 of 14 in. Timesheets: 9 of 12 filed.",
+    summary: "10 of 11 in. Studio hours logged: 6 of 7.",
     people: [
-      {who:"tom", state:"stretched", note:"Running the yard two vans down."},
-      {who:"seamus", state:"free", note:"Only installer free {in:2} morning."},
-      {who:"aoife", state:"in", note:"Closing the month. Waiting on Dunne."},
-      {who:"niamh", state:"in", note:"On the counter. Two credit calls handed up."}
+      {who:"sinead", state:"stretched", note:"Studio is 12 hours over next week."},
+      {who:"tomas", state:"in", note:"On with Guimarães about PB-118."},
+      {who:"ruth", state:"free", note:"Free to plan the Ashbourne fitting days."},
+      {who:"deborah", state:"in", note:"Preparing the Wexley waistcoat review."}
     ]
   },
 
   /* Agents overnight: id = an agent in AGENT_DEFS (data.js), mins = work it saved */
   agents: [
-    {id:"credit", did:"Drafted three chases and sent none. They wait for your yes.", mins:40},
-    {id:"ops", did:"Renewed the Xero connection at 02:14, before its token lapsed. 148 invoices posted.", mins:25},
-    {id:"stock", did:"Raised two order lines for {in:2}'s jobs. That is PO-4471.", mins:30},
-    {id:"visits", did:"Put Séamus on {in:2}'s depot check.", mins:15}
+    {id:"desk", did:"Sorted 48 emails and turned Hannah Byrne's request into SO-5512 at agreement prices.", mins:45},
+    {id:"production", did:"Caught the six-day piping delay and drafted a recovery plan with Guimarães.", mins:35},
+    {id:"commercial", did:"Costed Kilcarra from Zedonk and flagged the margin at 31.2%.", mins:30},
+    {id:"ops", did:"Found next week's studio 12 hours over and proposed moving Wexley work a week.", mins:20},
+    {id:"uniforms", did:"Matched Darragh Kenny's Swan sizes to Loughmere stock and drafted the request.", mins:15},
+    {id:"briefing", did:"Read Outlook, Zedonk, Sage and Swan and wrote this brief.", mins:20}
   ],
 
-  clear: ["backups", "payroll", "VAT", "insurance cover", "every connection"],
+  clear: ["backups", "payroll", "VAT", "managed-uniform stock", "every connection"],
 
   /* The voice note. Written for the ear: numbers the way people say them.
      target = a needs id, an area id, or headline | coming | agents | clear.
@@ -231,18 +238,18 @@ export const BRIEF = {
     lang: ["en-IE", "en-GB", "en-AU", "en-US"],
     rate: 1,
     script: [
-      {target:"headline", text:"Good morning {owner}. Here's your brief for {today}. Two things need you before lunch: the Munster order, and the Ballincollig lease."},
-      {target:"po", text:"First, the Munster purchase order. Fourteen thousand, two hundred and eighty euro. That's about four thousand over your sign-off, so it came to you. It covers {in:2}'s jobs at June prices."},
-      {target:"lease", text:"Second, Ballincollig. The lease notice closes {in:2}. That depot brings in thirty-eight percent of counter revenue, and the rent is about four percent of that. The landlord emailed new terms last night."},
-      {target:"dunne", text:"Then Dunne and Sons. They owe twenty-eight thousand, seventy-four days late, but they're still ordering every week. Liam rang last night asking to spread it out, so the instalment offer is drafted and waiting on you."},
-      {target:"inbox", text:"Your inbox. Sixty-three emails came in overnight, and six are worth your time. Brian Hegarty is offering two more years on the lease at the same rent. Dermot wants {in:2}'s delivery moved by a day, and there's room on Van Two. And a customer in Glanmire says the new boiler is knocking. The rest is filed."},
-      {target:"messages", text:"On messages. Liam Dunne left that voicemail. McKenna Transport want thirty-day terms on their quote. And Tom has doubled up the crews while Van Four is off the road."},
-      {target:"money", text:"On money. Seven thousand three hundred came in overnight, most of it from Casey Builders. Cash collected is up four percent on a normal month. Overdue debt is up eight thousand, nearly all Dunne. And a hundred and forty-eight invoices posted to Xero overnight."},
-      {target:"customers", text:"On customers. Enquiries had their best month this year. McKenna Transport came in overnight and scored eighty-two out of a hundred. Riverside accepted the block C quote. And the Kelleher quote in Cobh runs out {in:2} with no reply."},
-      {target:"operations", text:"On jobs. Eleven are running late, seven of them at Ballincollig since Van Four went off the road. Séamus has the depot check, and the stock order is ready once you approve Munster."},
+      {target:"headline", text:"Good morning {owner}. Here's your brief for {today}. The Ashbourne jacket sample is six days late, and your sign-off on the order is what lets Guimarães win the time back."},
+      {target:"sample", text:"First, Ashbourne Manor. The heather piping is late from the mill, so the jacket review slipped six days, and that puts the first fitting day at risk. The atelier in Guimarães can turn version three around within three days of the piping landing."},
+      {target:"merriwell", text:"Second, the Merriwell. Hannah Byrne asked for three more navy Larson jackets in a size ten, with the crest. Pulse matched them in the catalogue and priced them on the agreement: four hundred and forty-four euro. It just needs your yes."},
+      {target:"signoff", text:"Third, the Ashbourne sign-off. Fifteen thousand, three hundred euro at forty-three percent margin, well over your line. Sign it and Tomás can bring the jackets forward a week."},
+      {target:"inbox", text:"Your inbox. Forty-eight emails came in to orders and hello, and six are worth your time. Elaine Corcoran wants to know if the jacket review still holds this week. Corrig Bay are asking after their delivery, and a reply is drafted. The rest is filed."},
+      {target:"messages", text:"On messages. Kilcarra left a voicemail asking for a sharper price on the outerwear. Tomás says Guimarães can bring the jackets forward. And Ruth wants to know whether to hold the Ashbourne fitting days."},
+      {target:"money", text:"On money. Five thousand two hundred came in overnight, most of it from the Merriwell. Lisvane Retail are querying one invoice for two thousand one hundred and eighty, and Gráinne is checking it."},
+      {target:"customers", text:"On customers. Kilcarra's proposal is thirty-eight thousand four hundred, but the margin is thirty-one percent, under your thirty-eight. Brennock Hall's consultation is booked with Oscar and Deborah. And Loughmere House have a new starter, Darragh Kenny, already sized by Swan."},
+      {target:"operations", text:"On the studio. Next week is twelve hours over: ninety-two booked against eighty. The plan moves twelve hours of Wexley work a week, and no client date moves. Forty-one of the sixty Ashbourne wearers have their sizes in."},
       {target:"coming", text:"{coming}"},
-      {target:"agents", text:"While you slept, the agents put in close to two hours of work. Three chases drafted, the Xero connection renewed before it lapsed, the stock order raised, and Séamus booked for the depot check."},
-      {target:"clear", text:"Everything else checked out: backups, payroll, VAT, insurance and every connection. That's you sorted, {owner}."}
+      {target:"agents", text:"Overnight and this morning, the agents put in close to three hours of work. Forty-eight emails sorted, the piping delay caught with a recovery plan, Kilcarra costed, next week's studio hours checked, and Darragh's uniform request drafted."},
+      {target:"clear", text:"Everything else checked out: backups, payroll, VAT, managed-uniform stock and every connection. That's you sorted, {owner}."}
     ]
   }
 };

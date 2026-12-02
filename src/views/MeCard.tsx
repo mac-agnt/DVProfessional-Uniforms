@@ -75,3 +75,27 @@ export function MeMini() {
     </div>
   );
 }
+
+/* DVProfessional: the status slot now opens the other ways into the same data.
+   Each opens in its own tab so the internal workspace stays where it is. */
+const VIEWS = [
+  { href: "/portal", label: "Customer", note: "Loughmere House's portal: staff, catalogue, stockroom, orders and approvals." },
+  { href: "/portal/me", label: "Employee", note: "Darragh Kenny's phone: entitlement, Swan sizes and his starter pack." },
+  { href: "/fittings/mobile", label: "Fitter", note: "Ruth's tablet on today's Merriwell fitting day." },
+];
+
+/** Opens the customer portal, the employee phone view or the fitter tablet. */
+export function MeViews() {
+  return (
+    <div className="me-views">
+      <span className="me-views-label">Open as</span>
+      <div className="me-views-row" role="group" aria-label="Open another view">
+        {VIEWS.map((x) => (
+          <a key={x.href} href={x.href} target="_blank" rel="noopener" title={x.note}>
+            {x.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}

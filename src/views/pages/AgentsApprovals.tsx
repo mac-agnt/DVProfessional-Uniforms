@@ -4,6 +4,7 @@ import { arr } from "../../runtime/template";
 import "../../styles/tasks.css";
 import { sentence } from "../overlays/WorkViewer";
 import { Ico } from "./work/Ico";
+import AgentProposals from "./dv/AgentProposals";
 
 type Props = { v: any };
 type Ghost = { row: any; index: number; stamp: number };
@@ -150,6 +151,7 @@ export default function AgentsApprovals({ v }: Props) {
           <Empty icon={<Ico d="check" size={18} sw={2} />} title={ap.emptyTitle} sub={ap.emptyBody} />
         </Card>
       )}
+      <AgentProposals v={v} />
     </div>
   );
 }

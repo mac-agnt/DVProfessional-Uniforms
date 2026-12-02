@@ -25,7 +25,6 @@ const goTo = (v: any, key: string) => () => {
   all.find((x) => x.key === key)?.go();
 };
 
-type Tool = { label: string; icon: string; go: () => void };
 
 export default function Home({ v }: { v: any }) {
   const empty = !!v.heliosEmpty;
@@ -64,7 +63,7 @@ export default function Home({ v }: { v: any }) {
                   </span>
                 </button>
                 <h1 className="hm-hello">
-                  {v.greetingPrefix} <em>{v.greetingName}</em>
+                  {v.greetingPrefix} <em>{v.greetingName}</em>.
                 </h1>
                 <p className="hm-sub">{v.homeSubline}</p>
               </div>
@@ -97,8 +96,9 @@ export default function Home({ v }: { v: any }) {
             </div>
             {empty && (
               <div className="hm-links">
-                {((v.composerTools || []) as Tool[]).map((t) => (
-                  <button key={t.label} type="button" className="hm-link" onClick={t.go}>
+                {/* DVProfessional: the five suggested commands, part of the ask box. */}
+                {((v.composerPrompts || []) as { label: string; icon: string; run: () => void }[]).map((t) => (
+                  <button key={t.label} type="button" className="hm-link" onClick={t.run}>
                     <Ico d={t.icon} size={13} sw={1.7} />
                     {t.label}
                   </button>

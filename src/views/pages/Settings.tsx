@@ -8,6 +8,7 @@ import { ADMIN_CARDS, ADMIN_CHOICES, NOTIFY } from "../../logic/data";
 import { css } from "../../runtime/template";
 import PeoplePanel, { Toggle } from "./PeoplePanel";
 import "../../styles/admin.css";
+import DVIntegrations from "./dv/DVIntegrations";
 
 type Props = { v: any };
 
@@ -718,6 +719,7 @@ export default function Settings({ v }: Props) {
           {p.isAppearance && <AppearancePanel a={p.appearance} />}
           {p.isPeople && <PeoplePanel v={v} />}
           {p.isIntegrations && <IntegrationsPanel m={p.integrations} fixes={fixes} setFix={(name, f) => setFixes((x) => ({ ...x, [name]: f }))} record={record} onReconnected={onReconnected} />}
+          {p.isIntegrations && <DVIntegrations />}
           {p.isDataHealth && <HealthPanel h={p.health} />}
           {p.hasIssues && <IssuesCard issues={list(p.issues)} label={String(p.listLabel || "Issues found")} />}
           {p.hasHero && <Hero p={p} record={record} openPeople={peopleCard?.open || null} />}
